@@ -1,0 +1,50 @@
+           df      AIC
+model_null  1 596.7137
+model_add   4 547.2698
+model_int   5 535.2969
+model_cat  11 539.8492
+Analysis of Deviance Table
+
+Model 1: injured ~ age_c + load_c + prev_injuries
+Model 2: injured ~ age_c * load_c + prev_injuries
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1       616     539.27                          
+2       615     525.30  1   13.973 0.0001855 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table
+
+Model 1: injured ~ age_c * load_c + prev_injuries
+Model 2: injured ~ age_c * load_factor + prev_injuries
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1       615     525.30                     
+2       609     517.85  6   7.4477   0.2814
+
+Call:
+glm(formula = injured ~ age_c * load_c + prev_injuries, family = binomial, 
+    data = players)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -2.23835    0.16950 -13.206  < 2e-16 ***
+age_c          0.07370    0.03130   2.355 0.018530 *  
+load_c         0.21635    0.11620   1.862 0.062622 .  
+prev_injuries  0.52589    0.09198   5.717 1.08e-08 ***
+age_c:load_c   0.11131    0.03068   3.628 0.000285 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 594.71  on 619  degrees of freedom
+Residual deviance: 525.30  on 615  degrees of freedom
+AIC: 535.3
+
+Number of Fisher Scoring iterations: 5
+
+                   2.5 %    97.5 %
+(Intercept)   0.07649274 0.1486522
+age_c         1.01243616 1.1445941
+load_c        0.98866550 1.5590978
+prev_injuries 1.41284831 2.0262301
+age_c:load_c  1.05251409 1.1870004
