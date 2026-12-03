@@ -34,7 +34,7 @@ The findings represent associations rather than causal relationships.
 
 Players with previous injuries and older players exposed to higher training loads appear to be particularly vulnerable. These findings could inform targeted injury monitoring and training management.
 
-### Sources and remaining work
+### Sources
 
 This preliminary write-up is based on the existing group analyses in Aryan's Week 4, Week 5 and Week 11 files
 
