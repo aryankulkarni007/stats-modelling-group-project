@@ -1,0 +1,2 @@
+    X2_trend      p_trend X2_remainder  p_remainder 
+     11.3892       0.0007       2.6481       0.4491 

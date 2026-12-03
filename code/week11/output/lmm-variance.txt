@@ -1,0 +1,2 @@
+    sd_club sd_residual         icc         lrt           p 
+     85.551     598.632       0.020       1.787       0.091 

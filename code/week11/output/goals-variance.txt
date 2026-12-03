@@ -1,0 +1,4 @@
+                sd_opponent                         lrt 
+                      0.337                       1.207 
+                          p sd_opponent_without_match_8 
+                      0.136                       0.000 

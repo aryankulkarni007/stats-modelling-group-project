@@ -1,0 +1,6 @@
+                  lm se_lm    lmm se_lmm
+(Intercept)   2266.1  85.8 2275.5   87.6
+positionMID   -321.6  58.9 -321.8   59.1
+positionFWD   -621.7  66.2 -620.9   66.0
+positionGK     578.5  87.4  580.4   87.1
+training_load  143.5  24.3  140.7   24.3

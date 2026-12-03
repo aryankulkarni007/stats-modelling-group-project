@@ -1,0 +1,2 @@
+p_two_groups_each         p_numeric 
+     0.0530751451      0.0003570431 

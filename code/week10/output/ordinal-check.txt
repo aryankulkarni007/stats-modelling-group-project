@@ -1,0 +1,2 @@
+deviance_gap           df            p 
+       1.758        2.000        0.415 

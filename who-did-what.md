@@ -6,6 +6,6 @@ Week 3:
 
 A, T, S, F
 
-Week 4 - 9:
+Week 4 - 10:
 
 A, T, S

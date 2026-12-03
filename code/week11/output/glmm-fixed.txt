@@ -1,0 +1,6 @@
+                  glm    glmm
+(Intercept)   -2.2384 -2.2384
+age_c          0.0737  0.0737
+load_c         0.2164  0.2164
+prev_injuries  0.5259  0.5259
+age_c:load_c   0.1113  0.1113

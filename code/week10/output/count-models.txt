@@ -1,0 +1,6 @@
+       aic_poisson   aic_neg_binomial  aic_zero_inflated 
+           1639.54            1615.85            1608.44 
+     aic_top_coded theta_neg_binomial    theta_top_coded 
+           1597.14               2.47               1.93 
+        zero_share       x2_top_coded        p_top_coded 
+              0.25               1.82               0.40 

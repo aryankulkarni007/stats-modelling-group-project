@@ -1,0 +1,7 @@
+                             X2     G2 df     p p_sim  min_e
+home_away x result        6.769  7.044  2 0.034 0.025  5.500
+position x injured        4.379  4.109  3 0.223 0.222 11.500
+training_load x injured  14.037 14.006  4 0.007 0.008  3.710
+prev_injuries x injured  35.258 32.884  4 0.000 0.000  3.895
+team x injured           25.806 24.119 23 0.310 0.312  4.452
+position x training_load 21.882 21.745 12 0.039 0.038  2.000

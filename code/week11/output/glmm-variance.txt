@@ -1,0 +1,2 @@
+sd_club_no_covariates    sd_club_full_model 
+                0.154                 0.000 

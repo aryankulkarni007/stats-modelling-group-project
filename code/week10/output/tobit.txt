@@ -1,0 +1,7 @@
+                  lm  tobit
+(Intercept)   2266.1 2262.7
+positionMID   -321.6 -324.0
+positionFWD   -621.7 -625.2
+positionGK     578.5  640.6
+training_load  143.5  145.7
+sigma          604.4  614.7

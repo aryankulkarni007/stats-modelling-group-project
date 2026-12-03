@@ -1,0 +1,4 @@
+                  glm se_glm    glmm se_glmm
+(Intercept)   -0.8988 0.3705 -0.9042  0.3945
+home_awayHome  0.6931 0.2739  0.6932  0.2739
+opponent_rank  0.0543 0.0194  0.0506  0.0218

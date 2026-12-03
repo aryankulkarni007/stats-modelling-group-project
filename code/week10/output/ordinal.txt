@@ -1,0 +1,3 @@
+              odds_ratio 2.5 % 97.5 %
+home_awayHome      5.253 1.601 19.102
+opponent_rank      1.125 1.030  1.240

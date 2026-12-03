@@ -1,0 +1,4 @@
+sample_odds_ratio    exact_estimate             lower             upper 
+            4.286             4.140             1.071            17.722 
+                p 
+            0.038 

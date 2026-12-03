@@ -1,0 +1,2 @@
+                        dispersion share_of_poisson_simulations_below 
+                             0.575                              0.003 

@@ -1,0 +1,4 @@
+              estimate se_poisson se_quasi p_poisson p_quasi
+(Intercept)     0.6731     0.3131   0.2374    0.0316  0.0070
+home_awayHome  -0.6539     0.3419   0.2593    0.0558  0.0155
+opponent_rank  -0.0518     0.0238   0.0180    0.0293  0.0063

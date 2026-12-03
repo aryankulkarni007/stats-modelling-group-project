@@ -1,0 +1,193 @@
+\documentclass[12pt,notitlepage]{report}
+% The shared notes preamble lives outside this repo.
+\input{/Users/aryankulkarni/Documents/y3-notes/preamble.tex}
+
+\title{Week 8: contingency tables I, two-way associations}
+\author{Aryan Kulkarni}
+\date{MTH6134 group project}
+
+\begin{document}
+\maketitle
+
+\paragraph{Findings.}
+Match result depends on venue. Injury is associated with training load and
+with previous injuries, and is not associated with position or club.
+Position and training load are themselves associated, which matters for week
+9.
+
+\section{Testing independence}
+
+For an $r \times c$ table with counts $n_{ij}$, independence of rows and
+columns gives expected counts $e_{ij} = n_{i\cdot} n_{\cdot j} / n$. Two
+statistics measure the distance from independence,
+\[
+  X^2 = \sum_{i,j} \frac{(n_{ij} - e_{ij})^2}{e_{ij}},
+  \qquad
+  G^2 = 2 \sum_{i,j} n_{ij} \log\frac{n_{ij}}{e_{ij}},
+\]
+and both are approximately $\chi^2$ on $(r - 1)(c - 1)$ degrees of freedom
+when the expected counts are not small. Where some are below 5, the $p$
+value is also found by simulating 10\,000 tables with the same margins.
+
+\begin{minted}{r}
+source("../common.R")
+
+test_table <- function(tab) {
+  test <- suppressWarnings(chisq.test(tab, correct = FALSE))
+  g2 <- 2 * sum(tab * log(tab / test$expected), na.rm = TRUE)
+  set.seed(1)
+  simulated <- chisq.test(tab, simulate.p.value = TRUE, B = 10000)
+  c(X2 = test$statistic[[1]], G2 = g2, df = test$parameter[[1]],
+    p = test$p.value, p_sim = simulated$p.value, min_e = min(test$expected))
+}
+tables <- list(
+  "home_away x result" = table(matches$home_away, matches$result),
+  "position x injured" = table(players$position, players$injured),
+  "training_load x injured" = table(players$training_load, players$injured),
+  "prev_injuries x injured" = table(players$prev_injuries, players$injured),
+  "team x injured" = table(players$team, players$injured),
+  "position x training_load" = table(players$position, players$training_load)
+)
+out(round(t(sapply(tables, test_table)), 3), "tests")
+\end{minted}
+
+\inputminted{text}{output/tests.txt}
+
+The simulated $p$ values lead to the same conclusion as the $\chi^2$ ones in
+every table, so the small expected counts do not matter here.
+
+\section{Venue and result}
+
+\begin{minted}{r}
+home <- tables[["home_away x result"]]
+out(home, "home-table")
+out(round(chisq.test(home)$stdres, 2), "home-residuals")
+
+win <- table(matches$home_away, matches$result == "Win")
+exact <- fisher.test(win)
+out(round(c(sample_odds_ratio = win[1, 1] * win[2, 2] / (win[1, 2] * win[2, 1]),
+            exact_estimate = exact$estimate[[1]], lower = exact$conf.int[1],
+            upper = exact$conf.int[2], p = exact$p.value), 3), "win-odds")
+\end{minted}
+
+\inputminted{text}{output/home-table.txt}
+\inputminted{text}{output/home-residuals.txt}
+\inputminted{text}{output/win-odds.txt}
+
+Result and venue are associated ($X^2 = 6.77$ on 2 degrees of freedom,
+$p = 0.034$). The standardised residuals, which are approximately standard
+normal under independence, place the departure in the wins and defeats (2.4
+and 2.3 in absolute size) and none in the draws. Collapsing to win or not,
+the odds of winning are 4.3 times higher at home. Fisher's exact test, which
+needs no large-sample approximation, gives $p = 0.038$ and an interval for
+the odds ratio of 1.1 to 17.7.
+
+\section{Injury and its risk factors}
+
+\begin{minted}{r}
+load <- tables[["training_load x injured"]]
+trend <- prop.trend.test(load[, "1"], rowSums(load))
+overall <- chisq.test(load, correct = FALSE)$statistic[[1]]
+out(round(c(X2_trend = trend$statistic[[1]], p_trend = trend$p.value,
+            X2_remainder = overall - trend$statistic[[1]],
+            p_remainder = pchisq(overall - trend$statistic[[1]], 3,
+                                 lower.tail = FALSE)), 4), "trend")
+
+any_previous <- table(players$prev_injuries > 0, players$injured)
+log_or <- log(any_previous[1, 1] * any_previous[2, 2] /
+                (any_previous[1, 2] * any_previous[2, 1]))
+se <- sqrt(sum(1 / any_previous))
+out(round(c(odds_ratio = exp(log_or), lower = exp(log_or - 1.96 * se),
+            upper = exp(log_or + 1.96 * se)), 2), "previous-odds")
+\end{minted}
+
+\inputminted{text}{output/trend.txt}
+\inputminted{text}{output/previous-odds.txt}
+
+\paragraph{Training load.}
+The general test uses 4 degrees of freedom and ignores that the five levels
+are ordered. The trend test spends 1 degree of freedom on a linear change in
+the proportion injured across the levels. It gives $X^2 = 11.4$
+($p = 0.0007$), and the remaining 2.6 on 3 degrees of freedom is not
+significant ($p = 0.45$). The association is a steady rise in injury risk
+with load, and the trend test detects it far more sharply than the general
+test ($p = 0.007$).
+
+\paragraph{Previous injuries.}
+This is the strongest association in the data ($X^2 = 35.3$ on 4 degrees of
+freedom). Players with any previous injury have 2.8 times the odds of injury
+of those with none (95\% interval 1.8 to 4.4), using the large-sample
+standard error $\sqrt{\sum 1/n_{ij}}$ of the log odds ratio.
+
+\paragraph{Position and club.}
+Goalkeepers have the highest injury rate (27\% against 16 to 19\% elsewhere),
+but the table as a whole is consistent with independence ($p = 0.22$). The
+24 club injury rates range from 8\% to 44\%, which looks like a lot and is
+what binomial sampling produces in squads of 24 to 28 ($p = 0.31$). There is
+no evidence that clubs differ in injury risk, a point week 11 tests again
+with a random effect.
+
+\section{Position and training load}
+
+\begin{minted}{r}
+position_load <- tables[["position x training_load"]]
+residuals <- suppressWarnings(chisq.test(position_load))$stdres |>
+  as.data.frame() |>
+  setNames(c("position", "training_load", "residual"))
+
+fig <- ggplot(residuals, aes(x = training_load, y = position, fill = residual)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  geom_text(aes(label = sprintf("%.1f", residual)), size = 3) +
+  scale_fill_gradient2(low = orange, mid = "#f0efec", high = blue,
+                       name = "Standardised residual") +
+  labs(x = "Training load", y = NULL)
+save_fig(fig, "position-load", height = 2.4)
+\end{minted}
+
+\begin{figure}[H]
+  \centering
+  \incfig{position-load}
+  \caption{Standardised residuals from independence of position and training
+    load. Blue cells hold more players than independence predicts.}
+  \label{fig:position-load}
+\end{figure}
+
+The association is modest ($X^2 = 21.9$ on 12 degrees of freedom,
+$p = 0.039$) and local. Defenders are over-represented at load 2 (residual
+3.2), forwards are short at load 2 and concentrated at load 3, and
+goalkeepers lean towards loads 4 and 5. Since load is a risk factor for
+injury and differs by position, any comparison of injury rates between
+positions should condition on load.
+
+\section{Independence as a log-linear model}
+
+Treat the cell counts as independent Poisson variables with
+$\log \mu_{ij} = \lambda + \lambda^R_i + \lambda^C_j$. The fitted values are
+the $e_{ij}$ above and the residual deviance is $G^2$, so the test of
+independence is a goodness-of-fit test of this model.
+
+\begin{minted}{r}
+home_cells <- as.data.frame(home) |> setNames(c("home_away", "result", "n"))
+fit_indep <- glm(n ~ home_away + result, family = poisson, data = home_cells)
+out(c(deviance = deviance(fit_indep), df = df.residual(fit_indep)),
+    "loglinear")
+\end{minted}
+
+\inputminted{text}{output/loglinear.txt}
+
+The deviance equals the $G^2$ of 7.04 in the first table. Adding the
+interaction $\lambda^{RC}_{ij}$ gives the saturated model, and week 9 uses
+the same construction for three variables at once.
+
+\section{Summary}
+
+\begin{itemize}
+  \item Venue affects the result, with the odds of a win about four times
+    higher at home.
+  \item Injury is associated with training load, as a trend, and strongly
+    with previous injuries. It is independent of position and of club.
+  \item Position and training load are associated, so position, load and
+    injury need to be examined together.
+\end{itemize}
+
+\end{document}

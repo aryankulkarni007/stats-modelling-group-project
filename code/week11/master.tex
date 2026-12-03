@@ -1,0 +1,162 @@
+\documentclass[12pt,notitlepage]{report}
+% The shared notes preamble lives outside this repo.
+\input{/Users/aryankulkarni/Documents/y3-notes/preamble.tex}
+
+\title{Week 11: mixed models for the grouped data}
+\author{Aryan Kulkarni}
+\date{MTH6134 group project}
+
+\begin{document}
+\maketitle
+
+\paragraph{Findings.}
+Players are grouped in clubs and matches in pairs against the same opponent.
+Allowing for either grouping changes no conclusion. Clubs account for 2\% of
+the variation in minutes and for none of the variation in injury once age,
+load and history are in the model.
+
+\section{Why grouping matters}
+
+Every model so far assumed independent observations. Two players at one club
+share a manager, a medical team and a style of play, so their outcomes may be
+correlated. A random intercept represents this. For player $i$ in club $j$,
+\[
+  g(\mu_{ij}) = \bm{x}_{ij}^\top \bm{\beta} + u_j,
+  \qquad u_j \iid \Norm(0, \tau^2),
+\]
+where $u_j$ is the club's departure from the league average. In the normal
+case the share of unexplained variance that lies between clubs is the
+intraclass correlation $\rho = \tau^2/(\tau^2 + \sigma^2)$, which is also the
+correlation between two players of the same club.
+
+Ignoring a positive $\rho$ leaves estimates roughly right and makes standard
+errors too small, most of all for variables that differ between clubs. The
+test of $\tau^2 = 0$ is on the boundary of the parameter space, so the
+likelihood-ratio statistic is referred to an equal mixture of $\chi^2_0$ and
+$\chi^2_1$, which halves the usual $p$ value.
+
+\section{Minutes played}
+
+\begin{minted}{r}
+source("../common.R")
+library(lme4)
+players <- players |> mutate(age_c = age - 25, load_c = training_load - 3)
+
+fit_lm <- lm(minutes_played ~ position + training_load, data = players)
+fit_lmm <- lmer(minutes_played ~ position + training_load + (1 | team),
+                data = players)
+variances <- as.data.frame(VarCorr(fit_lmm))$vcov
+lrt <- as.numeric(2 * (logLik(update(fit_lmm, REML = FALSE)) - logLik(fit_lm)))
+out(round(c(sd_club = sqrt(variances[1]), sd_residual = sqrt(variances[2]),
+            icc = variances[1] / sum(variances), lrt = lrt,
+            p = 0.5 * pchisq(lrt, 1, lower.tail = FALSE)), 3), "lmm-variance")
+out(round(cbind(lm = coef(fit_lm), se_lm = coef(summary(fit_lm))[, 2],
+                lmm = fixef(fit_lmm), se_lmm = coef(summary(fit_lmm))[, 2]), 1),
+    "lmm-fixed")
+
+clubs <- as.data.frame(ranef(fit_lmm, condVar = TRUE))
+fig <- ggplot(clubs, aes(x = condval, y = reorder(grp, condval))) +
+  geom_vline(xintercept = 0, colour = grey) +
+  geom_pointrange(aes(xmin = condval - 1.96 * condsd,
+                      xmax = condval + 1.96 * condsd),
+                  colour = blue, size = 0.25) +
+  labs(x = "Predicted club effect on minutes played", y = NULL)
+save_fig(fig, "clubs", height = 3.9)
+out(c(intervals_excluding_zero = sum(abs(clubs$condval) > 1.96 * clubs$condsd),
+      smallest = min(clubs$condval), largest = max(clubs$condval)),
+    "club-effects")
+\end{minted}
+
+\inputminted{text}{output/lmm-variance.txt}
+\inputminted{text}{output/lmm-fixed.txt}
+
+\begin{figure}[H]
+  \centering
+  \incfig{clubs}
+  \caption{Predicted club effects with 95\% intervals. The predictions are
+    shrunk towards zero, more so the less the clubs differ.}
+  \label{fig:clubs}
+\end{figure}
+
+\inputminted{text}{output/club-effects.txt}
+
+The club standard deviation is 86 minutes beside a residual standard
+deviation of 599, an intraclass correlation of 0.02. The test of
+$\tau^2 = 0$ gives $p = 0.09$. The fixed effects and their standard errors
+are the same as in the linear model to within a few minutes: the load slope
+is 141 (standard error 24) against 144 (24). The predicted club effects run
+from $-123$ to $+97$ minutes and every one of the 24 intervals includes zero.
+
+\section{Injury}
+
+\begin{minted}{r}
+fit_glm <- glm(injured ~ age_c * load_c + prev_injuries,
+               family = binomial, data = players)
+fit_glmm <- glmer(injured ~ age_c * load_c + prev_injuries + (1 | team),
+                  family = binomial, data = players)
+fit_null <- glmer(injured ~ (1 | team), family = binomial, data = players)
+club_sd <- function(fit) attr(VarCorr(fit)$team, "stddev")[[1]]
+out(round(c(sd_club_no_covariates = club_sd(fit_null),
+            sd_club_full_model = club_sd(fit_glmm)), 3), "glmm-variance")
+out(round(cbind(glm = coef(fit_glm), glmm = fixef(fit_glmm)), 4),
+    "glmm-fixed")
+\end{minted}
+
+\inputminted{text}{output/glmm-variance.txt}
+\inputminted{text}{output/glmm-fixed.txt}
+
+With no explanatory variables the club standard deviation is 0.15 on the
+logit scale, which is small. In the full model the estimate is exactly zero,
+and \mintinline{r}|glmer| reports a singular fit. That is an estimate on the
+boundary: the club injury rates vary no more than independent players with
+these ages, loads and histories would produce. The mixed model then reduces
+to the logistic regression of week 4, and the coefficients agree to four
+decimal places. This matches week 8, where the club by injury table was
+consistent with independence.
+
+\section{Goals scored}
+
+Ashford meet each opponent twice, so the two matches against one club may
+share something that final rank does not capture.
+
+\begin{minted}{r}
+fit_goals <- glm(goals_scored ~ home_away + opponent_rank,
+                 family = poisson, data = matches)
+fit_goals_mm <- glmer(goals_scored ~ home_away + opponent_rank + (1 | opponent),
+                      family = poisson, data = matches)
+fit_goals_mm8 <- update(fit_goals_mm, data = matches[-8, ])
+opponent_sd <- function(fit) attr(VarCorr(fit)$opponent, "stddev")[[1]]
+lrt_goals <- as.numeric(2 * (logLik(fit_goals_mm) - logLik(fit_goals)))
+out(round(c(sd_opponent = opponent_sd(fit_goals_mm), lrt = lrt_goals,
+            p = 0.5 * pchisq(lrt_goals, 1, lower.tail = FALSE),
+            sd_opponent_without_match_8 = opponent_sd(fit_goals_mm8)), 3),
+    "goals-variance")
+out(round(cbind(glm = coef(fit_goals),
+                se_glm = coef(summary(fit_goals))[, 2],
+                glmm = fixef(fit_goals_mm),
+                se_glmm = coef(summary(fit_goals_mm))[, 2]), 4),
+    "goals-fixed")
+\end{minted}
+
+\inputminted{text}{output/goals-variance.txt}
+\inputminted{text}{output/goals-fixed.txt}
+
+The opponent standard deviation is 0.34 on the log scale and is not
+significant ($p = 0.14$). It comes entirely from the 8-0 match: without that
+match the estimate is zero. The home effect is unchanged, as it must be when
+every opponent contributes one home and one away match. The rank coefficient
+moves from 0.054 to 0.051 and its standard error from 0.019 to 0.022, the
+expected direction for a variable that is constant within each pair.
+
+\section{Summary}
+
+\begin{itemize}
+  \item Grouping exists by design, but the between-group variation is
+    negligible: an intraclass correlation of 0.02 for minutes, zero for
+    injury, and an opponent effect that depends on one match.
+  \item No estimate or conclusion from weeks 2 to 10 changes.
+  \item The report can use the simpler models and state that mixed models
+    were fitted and agreed with them.
+\end{itemize}
+
+\end{document}

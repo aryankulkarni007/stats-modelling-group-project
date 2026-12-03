@@ -1,0 +1,162 @@
+\documentclass[12pt,notitlepage]{report}
+% The shared notes preamble lives outside this repo.
+\input{/Users/aryankulkarni/Documents/y3-notes/preamble.tex}
+
+\title{Week 9: contingency tables II, three-way tables}
+\author{Aryan Kulkarni}
+\date{MTH6134 group project}
+
+\begin{document}
+\maketitle
+
+\paragraph{Findings.}
+In the age by load by injury table, the association between load and injury
+is stronger for older players (odds ratio 3.0 against 1.3), which is the
+interaction of week 4 seen in a table. Cutting age and load into two groups
+each costs most of the power to detect it. Given training load, injury is
+independent of position.
+
+\section{Age, training load and injury}
+
+Age is split above its median (17 to 25, 26 and over) and training load above
+the midpoint of its scale (1 to 3, 4 to 5). Both cuts were fixed before
+looking at the table.
+
+\begin{minted}{r}
+source("../common.R")
+players <- players |>
+  mutate(
+    A = factor(ifelse(age >= 26, "26+", "17-25")),
+    L = factor(ifelse(training_load >= 4, "4-5", "1-3")),
+    I = factor(injured, labels = c("no", "yes"))
+  )
+three_way <- xtabs(~ A + L + I, data = players)
+out(ftable(three_way), "three-way")
+
+odds_ratio <- function(tab) tab[1, 1] * tab[2, 2] / (tab[1, 2] * tab[2, 1])
+out(round(c("17-25" = odds_ratio(three_way["17-25", , ]),
+            "26+" = odds_ratio(three_way["26+", , ]),
+            marginal = odds_ratio(margin.table(three_way, c(2, 3)))), 2),
+    "odds-ratios")
+\end{minted}
+
+\inputminted{text}{output/three-way.txt}
+\inputminted{text}{output/odds-ratios.txt}
+
+The odds ratio between high load and injury is 1.30 among younger players
+and 2.98 among older ones. The marginal table, which ignores age, gives 2.09,
+a figure that describes neither group.
+
+\section{Log-linear models}
+
+With three factors the Poisson log-linear model has main effects, three
+two-way terms and one three-way term. Each model is named by its highest
+terms: $[AL][LI]$ contains the $AL$ and $LI$ associations and no $AI$ term,
+which says that age and injury are independent given load. $[AL]$ is kept in
+every model after the first because age and load are explanatory, so their
+joint distribution is not of interest.
+
+\begin{minted}{r}
+cells <- as.data.frame(three_way)
+models <- list(
+  "[A][L][I]" = Freq ~ A + L + I,
+  "[AL][I]" = Freq ~ A * L + I,
+  "[AL][AI]" = Freq ~ A * L + A * I,
+  "[AL][LI]" = Freq ~ A * L + L * I,
+  "[AL][AI][LI]" = Freq ~ (A + L + I)^2
+)
+fit_table <- function(formula, data) {
+  fit <- glm(formula, family = poisson, data = data)
+  c(deviance = deviance(fit), df = df.residual(fit),
+    p = pchisq(deviance(fit), df.residual(fit), lower.tail = FALSE),
+    AIC = AIC(fit))
+}
+out(round(t(sapply(models, fit_table, data = cells)), 4), "models")
+\end{minted}
+
+\inputminted{text}{output/models.txt}
+
+The residual deviance of each model tests it against the saturated model.
+Every model that omits an association with injury is rejected. $[AL][AI]$ and
+$[AL][LI]$ fail, so injury depends on both age and load. The last model,
+homogeneous association, allows all three pairwise associations and requires
+the load and injury odds ratio to be the same in both age groups. Its
+deviance of 3.74 on 1 degree of freedom ($p = 0.053$) is the test of the
+three-way interaction, and it sits on the edge of the 5\% level.
+
+\section{The same models as logistic regressions}
+
+When one factor is a response, a log-linear model that contains the full
+association among the explanatory factors is a logistic regression.
+$[AL][AI][LI]$ is the logit model with main effects of $A$ and $L$: the
+deviances agree, and the logit coefficients are the $AI$ and $LI$ terms.
+
+\begin{minted}{r}
+wide <- pivot_wider(cells, names_from = I, values_from = Freq)
+fit_logit <- glm(cbind(yes, no) ~ A + L, family = binomial, data = wide)
+fit_loglinear <- glm(models[["[AL][AI][LI]"]], family = poisson, data = cells)
+out(rbind(
+  logit = c(deviance = deviance(fit_logit), age = coef(fit_logit)[["A26+"]],
+            load = coef(fit_logit)[["L4-5"]]),
+  loglinear = c(deviance(fit_loglinear),
+                coef(fit_loglinear)[["A26+:Iyes"]],
+                coef(fit_loglinear)[["L4-5:Iyes"]])
+), "equivalence")
+
+fit_numeric <- glm(injured ~ age * training_load, family = binomial,
+                   data = players)
+out(c(p_two_groups_each = pchisq(deviance(fit_logit), 1, lower.tail = FALSE),
+      p_numeric = drop1(fit_numeric, test = "Chisq")$`Pr(>Chi)`[2]),
+    "interaction-power")
+\end{minted}
+
+\inputminted{text}{output/equivalence.txt}
+\inputminted{text}{output/interaction-power.txt}
+
+\paragraph{What grouping costs.}
+Both tests ask whether the load effect depends on age. With age and load
+each cut in two the answer is borderline ($p = 0.053$). With both kept
+numeric, the same question in a logistic model gives $p = 0.0004$. Cutting a
+numeric variable discards the differences within each group. The three-way
+table is a good display of the interaction, and the logistic model of week 4
+is the test of it.
+
+\section{Position, training load and injury}
+
+Week 8 found that goalkeepers have the highest injury rate and also the
+highest training loads. The three-way table separates the two.
+
+\begin{minted}{r}
+position_cells <- as.data.frame(xtabs(~ position + L + I, data = players))
+position_models <- list(
+  "[PL][I]" = Freq ~ position * L + I,
+  "[PL][LI]" = Freq ~ position * L + L * I,
+  "[PL][PI]" = Freq ~ position * L + position * I,
+  "[PL][PI][LI]" = Freq ~ (position + L + I)^2
+)
+out(round(t(sapply(position_models, fit_table, data = position_cells)), 4),
+    "position-models")
+\end{minted}
+
+\inputminted{text}{output/position-models.txt}
+
+$[PL][LI]$ fits well (deviance 3.38 on 6 degrees of freedom, $p = 0.76$): once
+load is known, position tells us nothing more about injury. Adding the $PI$
+term lowers the deviance by 3.03 on 3 degrees of freedom, which is not
+significant. $[PL][PI]$, which keeps the position and injury association and drops the
+load and injury one, is rejected
+($p = 0.019$). The raw difference between positions is small to begin with,
+and load accounts for it.
+
+\section{Summary}
+
+\begin{itemize}
+  \item Injury depends on age and on training load, and the table points to a
+    load effect that is larger for older players.
+  \item A log-linear model with a response is a logistic regression. The
+    logistic form is preferable here because it keeps age and load on their
+    original scales.
+  \item Injury is conditionally independent of position given training load.
+\end{itemize}
+
+\end{document}

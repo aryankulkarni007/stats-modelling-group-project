@@ -1,0 +1,4 @@
+intervals_excluding_zero                 smallest 
+                 0.00000               -122.69523 
+                 largest 
+                96.59538 
