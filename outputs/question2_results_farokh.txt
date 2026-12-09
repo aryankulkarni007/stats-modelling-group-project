@@ -1,0 +1,113 @@
+QUESTION 2: VENUE AND OPPONENT STRENGTH
+
+Dataset dimensions
+[1] 46  5
+
+Missing values
+     home_away   goals_scored goals_conceded  opponent_rank         result 
+             0              0              0              0              0 
+
+Observed match outcomes
+      
+       Loss Draw Win
+  Away   10    6   7
+  Home    3    5  15
+      
+        Loss  Draw   Win
+  Away 43.48 26.09 30.43
+  Home 13.04 21.74 65.22
+
+AIC model comparison
+            df       AIC
+model_null   2 100.78676
+model_venue  3  95.81584
+model_rank   3  96.49776
+model_add    4  90.87258
+model_int    5  92.59737
+
+Interaction likelihood ratio test
+Likelihood ratio tests of ordinal regression models
+
+Response: result
+                      Model Resid. df Resid. Dev   Test    Df  LR stat.
+1 home_away + opponent_rank        42   82.87258                       
+2 home_away * opponent_rank        41   82.59737 1 vs 2     1 0.2752168
+    Pr(Chi)
+1          
+2 0.5998536
+
+Venue likelihood ratio test
+Likelihood ratio tests of ordinal regression models
+
+Response: result
+                      Model Resid. df Resid. Dev   Test    Df LR stat.
+1             opponent_rank        43   90.49776                      
+2 home_away + opponent_rank        42   82.87258 1 vs 2     1 7.625174
+      Pr(Chi)
+1            
+2 0.005755911
+
+Opponent rank likelihood ratio test
+Likelihood ratio tests of ordinal regression models
+
+Response: result
+                      Model Resid. df Resid. Dev   Test    Df LR stat.
+1                 home_away        43   89.81584                      
+2 home_away + opponent_rank        42   82.87258 1 vs 2     1  6.94326
+      Pr(Chi)
+1            
+2 0.008413566
+
+Final model summary
+Call:
+polr(formula = result ~ home_away + opponent_rank, data = matches, 
+    Hess = TRUE)
+
+Coefficients:
+              Value Std. Error t value
+home_awayHome 1.659    0.62666   2.647
+opponent_rank 0.118    0.04685   2.518
+
+Intercepts:
+          Value  Std. Error t value
+Loss|Draw 1.1778 0.7304     1.6124 
+Draw|Win  2.4859 0.7982     3.1144 
+
+Residual Deviance: 82.87258 
+AIC: 90.87258 
+
+Odds ratios and 95% confidence intervals
+                    OR    2.5 %    97.5 %
+home_awayHome 5.252921 1.601239 19.101807
+opponent_rank 1.125230 1.029988  1.240279
+
+Proportional odds assumption check
+Tests of nominal effects
+
+formula: result ~ home_away + opponent_rank
+              Df  logLik    AIC      LRT Pr(>Chi)
+<none>           -41.436 90.873                  
+home_away      1 -41.425 92.849 0.023429   0.8783
+opponent_rank                                    
+
+Expected match outcomes
+     Loss Draw   Win
+Away 9.94 6.21  6.85
+Home 3.43 4.86 14.72
+
+Predicted probabilities
+  opponent_rank home_away  Loss  Draw   Win
+1             1      Away 0.743 0.172 0.086
+2            12      Away 0.441 0.304 0.255
+3            24      Away 0.161 0.254 0.586
+4             1      Home 0.355 0.316 0.330
+5            12      Home 0.130 0.226 0.643
+6            24      Home 0.035 0.084 0.881
+
+Successful bootstrap samples out of 999
+[1] 999
+
+Opponent-clustered bootstrap confidence intervals
+                  2.5%     97.5%
+home_awayHome 1.463106 28.209393
+opponent_rank 1.026414  1.265404
