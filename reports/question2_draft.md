@@ -28,7 +28,9 @@ Against an opponent ranked 12th, the estimated probability of winning was 64.3% 
 
 ### Model diagnostics and limitations
 
-The observed and expected frequencies of wins, draws and losses were similar across both venues. A nominal effects test provided insufficient evidence of a violation of the proportional odds assumption for venue (p = 0.878). However, the test did not return a result for opponent rank, meaning the assumption could not be fully assessed.
+The observed and expected frequencies of wins, draws and losses were similar across both venues. A nominal effects test provided insufficient evidence of a violation of the proportional odds assumption for venue (p = 0.878), although the test did not return a result for opponent rank.
+
+Following the approach of comparing cumulative logits, separate binary logistic regression models were fitted for avoiding defeat and winning. The estimated coefficients for venue were 2.010 and 1.587, respectively, while those for opponent rank were 0.163 and 0.088. Both predictors showed consistent directions of association across the two thresholds, although differences in coefficient magnitudes suggest that proportional odds may not hold exactly. The additive ordinal model was retained as a useful preliminary simplification.
 
 As each opponent was played twice, an opponent-clustered bootstrap sensitivity analysis was performed using 999 resamples. The resulting 95% confidence intervals for venue (1.46–28.21) and opponent rank (1.03–1.27) both excluded one, supporting the positive estimated associations after accounting for potential dependence between fixtures against the same opponent.
 
