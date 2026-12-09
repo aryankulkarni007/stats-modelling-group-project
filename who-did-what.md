@@ -20,3 +20,5 @@
 - Generated two graphs showing observed match outcomes and predicted win probabilities.
 - Uploaded the R script, statistical results and graphs.
 - Documented preliminary model selection decisions, findings and limitations.
+-  Reviewed the Question 2 analysis against the module lecture materials with Ai assistance.
+- Ran an additional proportional odds diagnostic using separate binary logistic regression models and updated the R script, statistical outputs and preliminary report draft.
