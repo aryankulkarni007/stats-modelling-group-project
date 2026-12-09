@@ -22,3 +22,16 @@
 - Documented preliminary model selection decisions, findings and limitations.
 -  Reviewed the Question 2 analysis against the module lecture materials with Ai assistance.
 - Ran an additional proportional odds diagnostic using separate binary logistic regression models and updated the R script, statistical outputs and preliminary report draft.
+
+- ## 9 December 2026 – Farokh – Question 3
+
+- Prepared a preliminary report draft for Question 3 with Ai assistance.
+- Ran linear regression and mixed-effects models in RStudio.
+- Compared candidate models using AIC and F-tests.
+- Investigated nonlinear age effects and alternative representations of training load.
+- Ran regression diagnostics and influential observation sensitivity analysis.
+- Investigated club-level differences using random-intercept and fixed-effects models.
+- Conducted an additional analysis of injury status and playing time.
+- Generated exploratory, predictive and diagnostic graphs.
+- Uploaded the R script, statistical results, graphs and preliminary report draft.
+- Documented the modelling decisions, findings and limitations.
