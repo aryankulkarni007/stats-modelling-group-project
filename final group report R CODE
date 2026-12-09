@@ -1,0 +1,222 @@
+
+# Final R code appendix for report
+library(lme4)
+
+players <- read.csv("league_players.csv")
+matches <- read.csv("ashford_matches.csv")
+players$position <- relevel(factor(players$position), ref = "DEF")
+matches$home_away <- factor(matches$home_away, levels = c("Away", "Home"))
+
+
+# 0. Exploratory analysis (Section 2, Figure 1)
+
+str(players); str(matches)
+colSums(is.na(players))                       # no missing values
+summary(players[, c("age", "minutes_played", "training_load",
+                    "prev_injuries", "bmi")])
+mean(players$injured)                         # overall injury rate
+table(players$position)
+tapply(players$injured, players$training_load, mean)
+tapply(players$injured, players$prev_injuries, mean)
+players$age_group <- cut(players$age, c(16, 22, 27, 36),
+                         labels = c("17-22", "23-27", "28-36"))
+round(tapply(players$injured,
+             list(players$age_group, players$training_load), mean), 2)
+aggregate(cbind(goals_scored, goals_conceded) ~ home_away, matches, mean)
+c(mean = mean(matches$goals_scored), var = var(matches$goals_scored))
+tapply(players$minutes_played, players$position, mean)
+
+# position vs injury: chi-squared test (all expected counts > 5)
+chi <- chisq.test(table(players$position, players$injured))
+chi; min(chi$expected)
+
+pal <- c("#1b9e77", "#d95f02", "#7570b3")
+png("fig1_eda.png", width = 2400, height = 800, res = 300)
+par(mfrow = c(1, 3), mar = c(4, 4, 2, 0.5), cex = 0.75)
+rates <- tapply(players$injured,
+                list(players$training_load, players$age_group), mean)
+matplot(1:5, rates, type = "b", pch = 16, lty = 1, col = pal,
+        xlab = "Training load", ylab = "Proportion injured",
+        main = "(a) Injury by load and age")
+legend("topleft", legend = colnames(rates), col = pal, lty = 1,
+       pch = 16, bty = "n", title = "Age")
+gm <- t(as.matrix(aggregate(cbind(goals_scored, goals_conceded) ~ home_away,
+                            matches, mean)[, -1]))
+colnames(gm) <- c("Away", "Home")
+barplot(gm, beside = TRUE, col = pal[1:2], ylim = c(0, 2),
+        ylab = "Mean goals per match", main = "(b) Ashford goals by venue")
+legend("topleft", c("Scored", "Conceded"), fill = pal[1:2], bty = "n")
+boxplot(minutes_played ~ position, data = players, col = "grey90",
+        xlab = "Position", ylab = "Minutes played",
+        main = "(c) Playing time by position")
+dev.off()
+
+# 1. Q1 Injury risk: binomial GLM (logit link)
+inj1 <- glm(injured ~ training_load + age + prev_injuries,
+            family = binomial, data = players)
+inj2 <- glm(injured ~ training_load * age + prev_injuries,
+            family = binomial, data = players)
+inj_full <- glm(injured ~ training_load * age + prev_injuries + bmi +
+                  position + minutes_played,
+                family = binomial, data = players)
+anova(inj1, inj2, test = "Chisq")          # is the interaction needed?
+anova(inj2, inj_full, test = "Chisq")      # are other variables needed?
+drop1(inj_full, test = "Chisq")
+AIC(inj1, inj2, inj_full)
+
+# Alternative forms checked (all higher AIC than inj2)
+AIC(glm(injured ~ training_load * age + I(age^2) + prev_injuries,
+        family = binomial, data = players),
+    glm(injured ~ factor(training_load) * age + prev_injuries,
+        family = binomial, data = players),
+    glm(injured ~ training_load * age + factor(prev_injuries),
+        family = binomial, data = players))
+
+# Centred version for interpretable main effects (age 25, load 3)
+players$age_c  <- players$age - 25
+players$load_c <- players$training_load - 3
+inj2c <- glm(injured ~ load_c * age_c + prev_injuries,
+             family = binomial, data = players)
+round(cbind(OR = exp(coef(inj2c)), exp(confint(inj2c))), 2)  # Table 1
+
+# Odds ratio for one extra training-load point at selected ages
+b <- coef(inj2); V <- vcov(inj2)
+for (a in c(20, 25, 30, 34)) {
+  est <- b["training_load"] + a * b["training_load:age"]
+  se  <- sqrt(V["training_load", "training_load"] +
+                a^2 * V["training_load:age", "training_load:age"] +
+                2 * a * V["training_load", "training_load:age"])
+  cat("Age", a, ": OR =", round(exp(est), 2), " 95% CI",
+      round(exp(est - 1.96 * se), 2), "-", round(exp(est + 1.96 * se), 2), "\n")
+}
+
+# Example risk profiles
+predict(inj2, type = "response",
+        newdata = data.frame(training_load = c(3, 5, 5),
+                             age = c(22, 30, 30),
+                             prev_injuries = c(0, 0, 2)))
+
+# Goodness of fit: Hosmer-Lemeshow test with 10 groups
+fit_p <- fitted(inj2)
+grp <- cut(fit_p, quantile(fit_p, 0:10 / 10), include.lowest = TRUE)
+O <- tapply(players$injured, grp, sum)
+E <- tapply(fit_p, grp, sum)
+n <- tapply(fit_p, grp, length)
+HL <- sum((O - E)^2 / (E * (1 - E / n)))
+c(HL = HL, p = 1 - pchisq(HL, 8)); cbind(n, O, round(E, 1))
+
+# Discrimination (AUC, Mann-Whitney form)
+r <- rank(fit_p); n1 <- sum(players$injured); n0 <- sum(1 - players$injured)
+(sum(r[players$injured == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+
+# Residuals and influence
+sum(abs(rstandard(inj2)) > 2)
+max(cooks.distance(inj2)); players[which.max(cooks.distance(inj2)), ]
+inj2_drop <- update(inj2, data = players[-which.max(cooks.distance(inj2)), ])
+round(cbind(coef(inj2), coef(inj2_drop)), 3)
+
+# Grouping by club: random intercept for team
+inj_mixed <- glmer(injured ~ training_load * age + prev_injuries + (1 | team),
+                   family = binomial, data = players)
+VarCorr(inj_mixed)   # singular fit: team SD estimated as 0
+AIC(inj2, inj_mixed)
+
+# Figure 2(a): fitted injury probability by training load and age
+png("fig2_fitted.png", width = 2400, height = 900, res = 300)
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 0.5), cex = 0.75)
+loads <- seq(1, 5, by = 0.1)
+plot(NA, xlim = c(1, 5), ylim = c(0, 0.8), xlab = "Training load",
+     ylab = "Fitted P(injury)", main = "(a) Injury risk, 1 previous injury")
+ages <- c(20, 25, 30)
+for (i in 1:3) {
+  nd <- data.frame(training_load = loads, age = ages[i], prev_injuries = 1)
+  pr <- predict(inj2, nd, type = "link", se.fit = TRUE)
+  polygon(c(loads, rev(loads)),
+          plogis(c(pr$fit - 1.96 * pr$se.fit, rev(pr$fit + 1.96 * pr$se.fit))),
+          col = adjustcolor(pal[i], 0.2), border = NA)
+  lines(loads, plogis(pr$fit), col = pal[i], lwd = 2)
+}
+legend("topleft", paste("Age", ages), col = pal, lwd = 2, bty = "n")
+
+# 2. Q2 Ashford results: Poisson GLMs for goals scored and conceded
+gs0 <- glm(goals_scored ~ 1, family = poisson, data = matches)
+gs1 <- glm(goals_scored ~ home_away + opponent_rank, family = poisson, data = matches)
+gs2 <- glm(goals_scored ~ home_away * opponent_rank, family = poisson, data = matches)
+anova(gs0, gs1, gs2, test = "Chisq"); drop1(gs1, test = "Chisq"); AIC(gs0, gs1, gs2)
+round(cbind(RR = exp(coef(gs1)), exp(confint(gs1))), 3)
+c(dev = deviance(gs1), df = df.residual(gs1),
+  p = 1 - pchisq(deviance(gs1), df.residual(gs1)),
+  dispersion = sum(residuals(gs1, "pearson")^2) / df.residual(gs1))
+sort(cooks.distance(gs1), decreasing = TRUE)[1:3]
+gs1_drop <- update(gs1, data = matches[-which.max(cooks.distance(gs1)), ])
+summary(gs1_drop)$coefficients; exp(coef(gs1_drop))
+
+gc1 <- glm(goals_conceded ~ home_away + opponent_rank, family = poisson, data = matches)
+gc2 <- glm(goals_conceded ~ home_away * opponent_rank, family = poisson, data = matches)
+anova(gc1, gc2, test = "Chisq"); drop1(gc1, test = "Chisq")
+round(cbind(RR = exp(coef(gc1)), exp(confint(gc1))), 3)
+c(dev = deviance(gc1), df = df.residual(gc1),
+  dispersion = sum(residuals(gc1, "pearson")^2) / df.residual(gc1))
+
+# Expected goals scored v. strongest and weakest opponents
+predict(gs1, type = "response",
+        newdata = data.frame(home_away = c("Home", "Away", "Home", "Away"),
+                             opponent_rank = c(1, 1, 24, 24)))
+
+# Figure 2(b): fitted goals scored by opponent rank and venue
+ranks <- 1:24
+plot(goals_scored ~ opponent_rank, data = matches,
+     pch = ifelse(home_away == "Home", 16, 1),
+     col = ifelse(home_away == "Home", pal[1], pal[2]),
+     xlab = "Opponent final rank (1 = strongest)", ylab = "Goals scored",
+     main = "(b) Ashford expected goals")
+for (v in c("Home", "Away")) {
+  pr <- predict(gs1, data.frame(home_away = v, opponent_rank = ranks), type = "response")
+  lines(ranks, pr, col = ifelse(v == "Home", pal[1], pal[2]), lwd = 2,
+        lty = ifelse(v == "Home", 1, 2))
+}
+legend("topleft", c("Home", "Away"), col = pal[1:2], lwd = 2, lty = 1:2,
+       pch = c(16, 1), bty = "n")
+dev.off()
+
+# 3. Q3 Playing time: normal linear model for minutes_played
+
+min_full <- lm(minutes_played ~ position + age + I(age^2) + training_load +
+                 prev_injuries + bmi + injured, data = players)
+drop1(min_full, test = "F")
+min1 <- lm(minutes_played ~ position + training_load, data = players)
+anova(min1, min_full)                                   # dropped terms jointly
+anova(min1, lm(minutes_played ~ position * training_load, data = players))
+AIC(min1, min_full)
+summary(min1); round(cbind(coef(min1), confint(min1)), 0)
+
+# Diagnostics
+shapiro.test(residuals(min1))
+max(cooks.distance(min1))
+range(players$minutes_played)
+
+# Grouping by club: random intercept for team
+min_mixed <- lmer(minutes_played ~ position + training_load + (1 | team),
+                  data = players, REML = FALSE)
+VarCorr(min_mixed); AIC(min1, min_mixed)
+
+# Figure 3: diagnostics for the three final models
+
+png("fig3_diag.png", width = 2400, height = 680, res = 300)
+par(mfrow = c(1, 4), mar = c(4, 4, 2, 0.5), cex = 0.62)
+plot(E / n, O / n, pch = 16, col = pal[3], xlim = c(0, 0.65), ylim = c(0, 0.65),
+     xlab = "Mean fitted P(injury)", ylab = "Observed proportion",
+     main = "(a) Q1: HL groups")
+abline(0, 1, lty = 2)
+plot(cooks.distance(gs1), type = "h", xlab = "Match", ylab = "Cook's distance",
+     main = "(b) Q2: influence")
+text(which.max(cooks.distance(gs1)), max(cooks.distance(gs1)), "8-0 win",
+     pos = 4, cex = 0.9)
+plot(fitted(min1), rstandard(min1), pch = 16, cex = 0.5, col = "grey40",
+     xlab = "Fitted minutes", ylab = "Standardised residual",
+     main = "(c) Q3: residuals v. fitted")
+abline(h = 0, lty = 2)
+qqnorm(rstandard(min1), pch = 16, cex = 0.5, col = "grey40",
+       main = "(d) Q3: normal Q-Q")
+qqline(rstandard(min1), lty = 2)
+dev.off()
