@@ -340,3 +340,45 @@ capture.output(
 )
 
 cat("\nQuestion 2 analysis completed successfully.\n")
+
+# 14. Additional proportional odds diagnostic
+# Based on the Week 10 practical
+
+matches$not_loss <- as.integer(
+  matches$result != "Loss"
+)
+
+matches$win <- as.integer(
+  matches$result == "Win"
+)
+
+model_not_loss <- glm(
+  not_loss ~ home_away + opponent_rank,
+  family = binomial,
+  data = matches
+)
+
+model_win <- glm(
+  win ~ home_away + opponent_rank,
+  family = binomial,
+  data = matches
+)
+
+threshold_comparison <- cbind(
+  Not_loss = coef(model_not_loss),
+  Win = coef(model_win)
+)
+
+print(threshold_comparison)
+
+capture.output(
+  cat("\nAdditional proportional odds diagnostic\n"),
+  print(summary(model_not_loss)),
+  print(summary(model_win)),
+  print(threshold_comparison),
+  file = "outputs/question2_results_farokh.txt",
+  append = TRUE
+)
+
+cat("\nAdditional diagnostic completed successfully.\n")
+
