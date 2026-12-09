@@ -19,3 +19,6 @@
 - Used 999 opponent-clustered bootstrap resamples to account for potential dependence between fixtures against the same opponent.
 - Retained the additive ordinal regression model as the preliminary model for Question 2.
 - Used AI assistance to develop the analysis and preliminary report draft.
+  - Fitted separate binary logistic regression models for the two cumulative outcome thresholds to further investigate the proportional odds assumption.
+- Both predictors showed consistent directions of association, although coefficient magnitudes differed between thresholds.
+- Retained the additive ordinal regression model as a preliminary simplification, acknowledging the limitations of the proportional odds assumption.
