@@ -22,3 +22,17 @@
   - Fitted separate binary logistic regression models for the two cumulative outcome thresholds to further investigate the proportional odds assumption.
 - Both predictors showed consistent directions of association, although coefficient magnitudes differed between thresholds.
 - Retained the additive ordinal regression model as a preliminary simplification, acknowledging the limitations of the proportional odds assumption.
+
+## 9 December 2026 – Farokh – Question 3
+
+- Used normal linear regression to investigate factors associated with player playing time.
+- Compared candidate models using AIC and F-tests, following the module lecture materials.
+- Retained the additive model containing position and training load because it achieved the lowest AIC among the candidate linear models.
+- Investigated nonlinear age effects, categorical training load and interactions, finding insufficient evidence to retain these additional terms.
+- Assessed model fit using studentised residuals, Q-Q plots, leverage and Cook's distance.
+- Investigated the sensitivity of the estimated coefficients to four potentially influential observations.
+- Fitted a club random-intercept model and a club fixed-effects model to investigate the impact of club membership.
+- Retained the simpler linear model for preliminary reporting because the mixed model produced similar estimates and had a comparable AIC.
+- Investigated injury status as an additional explanatory variable.
+- Acknowledged potential non-constant residual variance, the observed upper boundary in playing time and the limited explanatory power of the model.
+- Used Ai assistance to develop the analysis and preliminary report draft.
