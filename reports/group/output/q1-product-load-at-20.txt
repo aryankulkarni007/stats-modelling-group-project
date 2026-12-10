@@ -1,0 +1,2 @@
+odds_ratio      lower      upper 
+      0.71       0.47       1.07 

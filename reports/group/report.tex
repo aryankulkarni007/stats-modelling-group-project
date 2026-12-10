@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\lstset{language=R, basicstyle=\ttfamily\scriptsize, breaklines=true,
+  columns=fullflexible, keepspaces=true, commentstyle=\color{gray},
+  frame=none, showstringspaces=false}
+
+\title{Injury risk, match results and playing time:\\
+  Midland Premier League 2023/24}
+\author{Meridian Analytics, for Ashford United FC}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section*{Executive summary}
+
+We analysed 620 players from the 24 league clubs and Ashford's 46 league
+matches. Three questions were chosen because each bears on a decision the
+club makes (managing training, setting expectations, selecting players) and
+each needs a different kind of model: a yes/no outcome, an ordered outcome
+and a capped continuous outcome.
+
+\begin{enumerate}
+  \item \textbf{Injury.} Previous injuries and training load drive injury
+    risk, but training load matters only for players older than 25, and more
+    with each year. At age 32, one extra level of training load multiplies
+    the odds of injury by 3.3 (95\% CI 1.9 to 5.8); under 25 the data show
+    no effect of load. Position, BMI and club make no detectable difference.
+  \item \textbf{Match results.} Venue and opponent strength both matter.
+    Playing at home multiplies the odds of a better result by 5.3 (1.6 to
+    19.1). Against a mid-table opponent the model gives Ashford a 64\%
+    chance of winning at home and 26\% away.
+  \item \textbf{Playing time.} Position and training load explain about a
+    quarter of the variation in minutes. Goalkeepers play 641 more minutes
+    than defenders (463 to 818), and each level of training load adds 146
+    minutes (97 to 194). Age, BMI and injury history add nothing once these
+    are known.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\section{Which players are most at risk of injury?}
+
+\textbf{Data.} 115 of the 620 players (18.5\%) were injured during the
+season. The observed rate rises with previous injuries and with age, and the
+age pattern differs by training load (Figure~\ref{fig:q1q2}, left): among
+players on loads 1 to 3 the rate stays between 12\% and 20\% at every age,
+whereas among players on loads 4 and 5 it climbs from 10\% under 23 to 48\%
+over 28.
+
+\textbf{Model.} The outcome is binary, so we fitted a logistic regression,
+which models the log-odds of injury as linear in the explanatory variables
+and reports effects as odds ratios. Starting from all player variables,
+position and BMI could be dropped together (likelihood-ratio test,
+$\chi^2_4 = 3.0$, $p = 0.55$), and adding the 24 clubs did not help
+($\chi^2_{23} = 21.5$, $p = 0.55$). An age-by-load interaction was strongly
+needed ($\chi^2_1 = 14.0$, $p = 0.0002$). The usual product interaction,
+however, implies that heavy training \emph{protects} young players, which the
+data do not support: it expected 2.6 injuries among the 37 players aged 21 or
+under on high load, against 5 observed, and failed the Hosmer--Lemeshow
+calibration test at 10 groups ($p = 0.003$). We therefore used a model in
+which load acts only above age 25,
+\[
+  \operatorname{logit} P(\text{injury}) = \beta_0 + \beta_1(\text{age}-25)
+  + \beta_2\,\text{prev} + \beta_3 \max(\text{age}-25,\,0)\times(\text{load}-3),
+\]
+which has the same number of parameters, a lower AIC (532.4 against
+535.3), passes the calibration test at every grouping tried ($p$ from 0.33
+to 0.80) and expects 4.1 injuries in that young high-load group.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Comparison & Odds ratio & \multicolumn{2}{c}{95\% CI} \\
+\midrule
+One more previous injury & 1.72 & 1.43 & 2.06 \\
+Five years older (below 25) & 1.40 & 1.02 & 1.91 \\
+One more level of training load, age 28 & 1.68 & 1.33 & 2.12 \\
+One more level of training load, age 32 & 3.34 & 1.94 & 5.77 \\
+\bottomrule
+\end{tabular}
+\caption{Injury model: odds ratios with Wald 95\% intervals.}
+\label{tab:q1}
+\end{table}
+
+\textbf{Results.} Each previous injury raises the odds of a new one by about
+70\% (Table~\ref{tab:q1}). For players up to 25 the model sets the load effect to zero, which the
+data support: the product model, which estimates it freely, gives an odds
+ratio of 0.71 (0.47 to 1.07) at age 20. Beyond 25 its effect grows with age, so that at 32 each extra
+level of load more than triples the odds. A 31-year-old on load 5 with one
+previous injury has a fitted risk of about two in three.
+
+\textbf{Fit.} None of 20 bins of fitted risk has a mean residual outside its
+two-standard-error band, and the randomised quantile residuals lie on the
+normal line (Figure~\ref{fig:diag}). Removing the 9 most influential
+players changes no coefficient by more than 0.21 on the log-odds scale.
+A mixed model with a random club effect estimated the club variance as
+zero, so treating players as independent is justified.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/q1.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{figures/q2.pdf}
+\caption{Left: observed injury rate by age band and training load (95\%
+intervals) with fitted curves. Right: fitted probability of each result
+against the opponent's final rank, away and at home.}
+\label{fig:q1q2}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\section{How much do venue and opponent strength shape Ashford's results?}
+
+\textbf{Data.} Ashford won 22, drew 11 and lost 13 of 46 matches. At home
+they won 15 of 23; away they won 7 and lost 10. Each of the 23 opponents
+(identified by its final rank, 1 the strongest) was played once at home and
+once away.
+
+\textbf{Model.} A result is ordered (loss, draw, win), so we used a
+proportional-odds model: one set of effects shifts the whole distribution
+towards better results. This uses more information than a win/no-win
+logistic regression and fewer parameters than a multinomial model, which
+fitted no better (likelihood-ratio $\chi^2_2 = 1.8$, $p = 0.42$), so the
+proportional-odds assumption holds. Both venue ($\chi^2_1 = 7.6$,
+$p = 0.006$) and opponent rank ($\chi^2_1 = 6.9$, $p = 0.008$) are needed;
+their interaction is not ($p = 0.60$).
+
+\textbf{Results.} Playing at home multiplies the odds of a better result by
+5.3 (95\% profile CI 1.6 to 19.1), and each place lower in the table for the
+opponent multiplies them by 1.13 (1.03 to 1.24). The interval for venue is
+wide because there are only 46 matches. Figure~\ref{fig:q1q2} (right)
+translates this into probabilities: away to the champions Ashford lose 74\%
+of the time; at home to the bottom side they win 88\%.
+
+\textbf{Fit.} Expected counts match observed ones closely (13.4, 11.1 and
+21.6 losses, draws and wins against 13, 11 and 22; at home 3.4, 4.9, 14.7
+against 3, 5, 15). A random opponent effect on goals scored had standard
+deviation 0.34 on the log scale, but this rests on a single match and falls
+to zero without it, so opponents are adequately described by rank alone.
+
+% ----------------------------------------------------------------------
+\section{What determines a player's playing time?}
+
+\textbf{Data.} Minutes range from 105 to 3960, the maximum possible
+in the season. Goalkeepers average 3335 minutes, defenders 2711,
+midfielders 2407 and forwards 2108, and minutes rise with training load
+(Figure~\ref{fig:q3}). Sixteen players, 12 of them goalkeepers, sit exactly
+at the 3960 ceiling.
+
+\textbf{Model.} We first fitted a linear model. Age, previous injuries and
+BMI could be dropped together ($F_{3,612} = 0.18$, $p = 0.91$), training
+load is adequately linear (treating it as a factor, $p = 0.75$) and its
+effect is the same in every position (interaction $p = 0.18$). The ceiling,
+however, means the true playing time of players at 3960 is unknown, which
+biases the goalkeeper effect downward in a linear model. We therefore fitted
+a Tobit model, a normal regression that treats those 16 values as
+right-censored at 3960.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.49\textwidth}
+\includegraphics[width=\textwidth]{figures/q3.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & Linear & Tobit & 95\% CI \\
+\midrule
+Intercept & 2266 & 2263 & 2091, 2434 \\
+Midfielder & $-322$ & $-324$ & $-442$, $-207$ \\
+Forward & $-622$ & $-625$ & $-757$, $-493$ \\
+Goalkeeper & 578 & 641 & 463, 818 \\
+Load (per level) & 144 & 146 & 97, 194 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Left: minutes played against training load by position, with the
+3960 ceiling dashed. Right: effects on minutes relative to a defender.}
+\label{fig:q3}
+\end{figure}
+
+\textbf{Results.} Relative to defenders, goalkeepers play 641 more minutes,
+midfielders 324 fewer and forwards 625 fewer; each level of training load
+adds 146 minutes. Correcting for the ceiling raises the goalkeeper effect by
+about 60 minutes and leaves the others unchanged. The model explains 28\%
+of the variation ($R^2 = 0.28$); a typical player's minutes still lie about
+615 either side of the prediction.
+
+\textbf{Fit.} Standardised residuals are consistent with a normal
+distribution (Shapiro--Wilk $p = 0.51$, Figure~\ref{fig:diag}) and no
+studentised residual exceeds 2.9 in size. Clubs account for 2\% of the
+variance in minutes, so a club random effect changes nothing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/diagnostics.pdf}
+\caption{Model checks. Left: binned residuals of the injury model with
+two-standard-error bands. Centre: randomised quantile residuals of the
+injury model. Right: standardised residuals of the minutes model.}
+\label{fig:diag}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\section{Conclusions and limitations}
+
+Injury risk is concentrated in older players carrying a heavy training load
+and in players with an injury history; for these players load is the
+variable the club controls. Ashford's results depend strongly on venue and
+on the opponent's strength, so a run of away games against top sides should
+be expected to cost points. Playing time is set mainly by position and
+training load.
+
+The data are observational, so none of these effects is shown to be
+causal: in particular, players may train harder \emph{because} they play
+more. The age at which load starts to matter (25) was chosen after looking
+at the data, so its precise value is uncertain. The match analysis rests on
+46 games, which makes the venue interval wide. Previous injuries are
+recorded up to 4 and appear top-coded, which may understate their effect.
+Finally, a quarter of the variation in minutes is explained; the rest reflects
+factors not in the data, such as selection decisions.
+
+\clearpage
+\appendix
+\section{R code}
+
+{\sloppy The shared workspace is at
+\url{https://github.com/aryankulkarni007/stats-modelling-group-project}.
+From \texttt{reports/group}, \texttt{Rscript report.R} reproduces every
+number, table and figure in this report. It first runs the shared set-up
+file \texttt{code/common.R}, listed second.\par}
+
+\subsection*{reports/group/report.R}
+\lstinputlisting{report.R}
+
+\subsection*{code/common.R}
+\lstinputlisting{../../code/common.R}
+
+\end{document}

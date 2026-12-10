@@ -1,0 +1,2 @@
+    sigma_lm  sigma_tobit r_squared_lm 
+     604.419      614.710        0.280 

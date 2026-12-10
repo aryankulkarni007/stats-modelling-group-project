@@ -1,0 +1,5 @@
+                           Estimate Std. Error  z value Pr(>|z|)
+(Intercept)                 -2.2405     0.1690 -13.2534   0.0000
+age_c                        0.0666     0.0321   2.0738   0.0381
+prev_injuries                0.5402     0.0921   5.8668   0.0000
+I(pmax(age_c, 0) * load_c)   0.1724     0.0398   4.3268   0.0000

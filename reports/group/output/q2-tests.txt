@@ -1,0 +1,5 @@
+                                 deviance df      p
+drop venue                         7.6252  1 0.0058
+drop opponent rank                 6.9433  1 0.0084
+add venue x rank                   0.2752  1 0.5999
+proportional odds vs multinomial   1.7577  2 0.4153

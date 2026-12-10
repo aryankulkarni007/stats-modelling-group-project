@@ -1,0 +1,6 @@
+            AIC HL p, g=5 HL p, g=8 HL p, g=10 HL p, g=12 HL p, g=15
+product 535.297     0.708     0.179      0.003      0.321      0.173
+hinge   532.353     0.693     0.800      0.363      0.615      0.328
+        young_expected
+product          2.554
+hinge            4.056

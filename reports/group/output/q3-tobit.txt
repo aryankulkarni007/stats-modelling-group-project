@@ -1,0 +1,6 @@
+                lm tobit lower upper
+(Intercept)   2266  2263  2091  2434
+positionMID   -322  -324  -442  -207
+positionFWD   -622  -625  -757  -493
+positionGK     578   641   463   818
+training_load  144   146    97   194

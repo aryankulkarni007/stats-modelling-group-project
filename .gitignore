@@ -28,3 +28,6 @@ Session.vim
 .claude/
 .remember/
 CLAUDE.md
+
+# group report build output
+reports/*/build/

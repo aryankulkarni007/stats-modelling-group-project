@@ -1,0 +1,2 @@
+       shapiro_p max_abs_rstudent         club_icc 
+           0.513            2.876            0.020 

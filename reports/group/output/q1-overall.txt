@@ -1,0 +1,2 @@
+players injured    rate 
+620.000 115.000   0.185 

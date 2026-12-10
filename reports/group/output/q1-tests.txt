@@ -1,0 +1,5 @@
+                    deviance df      p
+drop position, bmi    3.0438  4 0.5505
+add age x load       13.9730  1 0.0002
+add load x previous   3.5201  1 0.0606
+add team (24 clubs)  21.4562 23 0.5533
