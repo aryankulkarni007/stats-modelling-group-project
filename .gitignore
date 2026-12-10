@@ -30,4 +30,5 @@ Session.vim
 CLAUDE.md
 
 # group report build output
-reports/*/build/
+reports/*/build/*
+!reports/*/build/report.pdf
