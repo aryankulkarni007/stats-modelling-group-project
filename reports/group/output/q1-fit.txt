@@ -1,0 +1,4 @@
+                   bins_outside                         flagged 
+                          0.000                           9.000 
+max_coef_change_without_flagged                         club_sd 
+                          0.207                           0.000 

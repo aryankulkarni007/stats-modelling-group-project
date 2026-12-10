@@ -45,8 +45,11 @@ fit_nb <- MASS::glm.nb(prev_injuries ~ 1, data = players)
 nll_zip <- function(par) {
   share <- plogis(par[1])
   mu <- exp(par[2])
-  -sum(log(ifelse(y == 0, share + (1 - share) * dpois(0, mu),
-                  (1 - share) * dpois(y, mu))))
+  -sum(log(ifelse(
+    y == 0,
+    share + (1 - share) * dpois(0, mu),
+    (1 - share) * dpois(y, mu)
+  )))
 }
 nll_top <- function(par) {
   mu <- exp(par[1])
@@ -69,26 +72,46 @@ expected <- rbind(
   observed = c(table(factor(y, 0:4)), 0),
   poisson = n * with_tail(dpois(0:4, mean(y))),
   neg_binomial = n * with_tail(dnbinom(0:4, mu = mean(y), size = fit_nb$theta)),
-  zero_inflated = n * with_tail(c(share, 0, 0, 0, 0) +
-                                  (1 - share) * dpois(0:4, mu_zip)),
-  top_coded = n * c(dnbinom(0:3, mu = mu_top, size = size_top),
-                    pnbinom(3, mu = mu_top, size = size_top,
-                            lower.tail = FALSE), 0)
+  zero_inflated = n *
+    with_tail(
+      c(share, 0, 0, 0, 0) +
+        (1 - share) * dpois(0:4, mu_zip)
+    ),
+  top_coded = n *
+    c(
+      dnbinom(0:3, mu = mu_top, size = size_top),
+      pnbinom(3, mu = mu_top, size = size_top, lower.tail = FALSE),
+      0
+    )
 )
 colnames(expected) <- c(0:4, "5+")
 out(round(expected, 1), "expected")
 
-x2_top <- sum((expected["observed", 1:5] - expected["top_coded", 1:5])^2 /
-                expected["top_coded", 1:5])
-out(round(c(aic_poisson = AIC(fit_pois), aic_neg_binomial = AIC(fit_nb),
-            aic_zero_inflated = 2 * zip$value + 4,
-            aic_top_coded = 2 * top$value + 4,
-            theta_neg_binomial = fit_nb$theta, theta_top_coded = size_top,
-            zero_share = share, x2_top_coded = x2_top,
-            p_top_coded = pchisq(x2_top, 2, lower.tail = FALSE)), 2),
-    "count-models")
-out(c(prob_no_value_above_4 = pnbinom(4, mu = mean(y), size = fit_nb$theta)^n),
-    "above-four")
+x2_top <- sum(
+  (expected["observed", 1:5] - expected["top_coded", 1:5])^2 /
+    expected["top_coded", 1:5]
+)
+out(
+  round(
+    c(
+      aic_poisson = AIC(fit_pois),
+      aic_neg_binomial = AIC(fit_nb),
+      aic_zero_inflated = 2 * zip$value + 4,
+      aic_top_coded = 2 * top$value + 4,
+      theta_neg_binomial = fit_nb$theta,
+      theta_top_coded = size_top,
+      zero_share = share,
+      x2_top_coded = x2_top,
+      p_top_coded = pchisq(x2_top, 2, lower.tail = FALSE)
+    ),
+    2
+  ),
+  "count-models"
+)
+out(
+  c(prob_no_value_above_4 = pnbinom(4, mu = mean(y), size = fit_nb$theta)^n),
+  "above-four"
+)
 \end{minted}
 
 \inputminted{text}{output/expected.txt}
@@ -117,27 +140,46 @@ in $\Var(Y) = \phi\mu$ from the Pearson statistic. The coefficients do not
 change and every standard error is multiplied by $\sqrt{\hat\phi}$.
 
 \begin{minted}{r}
-fit_conceded <- glm(goals_conceded ~ home_away + opponent_rank,
-                    family = poisson, data = matches)
+fit_conceded <- glm(
+  goals_conceded ~ home_away + opponent_rank,
+  family = poisson,
+  data = matches
+)
 fit_quasi <- update(fit_conceded, family = quasipoisson)
 dispersion <- summary(fit_quasi)$dispersion
 set.seed(1)
 simulated <- replicate(2000, {
   y_sim <- rpois(nrow(matches), fitted(fit_conceded))
-  fit <- glm(y_sim ~ home_away + opponent_rank, family = poisson,
-             data = matches)
+  fit <- glm(
+    y_sim ~ home_away + opponent_rank,
+    family = poisson,
+    data = matches
+  )
   sum(resid(fit, "pearson")^2) / df.residual(fit)
 })
-out(round(cbind(
-  estimate = coef(fit_quasi),
-  se_poisson = coef(summary(fit_conceded))[, 2],
-  se_quasi = coef(summary(fit_quasi))[, 2],
-  p_poisson = coef(summary(fit_conceded))[, 4],
-  p_quasi = coef(summary(fit_quasi))[, 4]
-), 4), "quasi")
-out(round(c(dispersion = dispersion,
-            share_of_poisson_simulations_below = mean(simulated <= dispersion)),
-          3), "dispersion")
+out(
+  round(
+    cbind(
+      estimate = coef(fit_quasi),
+      se_poisson = coef(summary(fit_conceded))[, 2],
+      se_quasi = coef(summary(fit_quasi))[, 2],
+      p_poisson = coef(summary(fit_conceded))[, 4],
+      p_quasi = coef(summary(fit_quasi))[, 4]
+    ),
+    4
+  ),
+  "quasi"
+)
+out(
+  round(
+    c(
+      dispersion = dispersion,
+      share_of_poisson_simulations_below = mean(simulated <= dispersion)
+    ),
+    3
+  ),
+  "dispersion"
+)
 \end{minted}
 
 \inputminted{text}{output/quasi.txt}
@@ -162,10 +204,19 @@ ceiling and $\Prob(Y^* \ge 3960)$ for those on it.
 fit_lm <- lm(minutes_played ~ position + training_load, data = players)
 fit_tobit <- survreg(
   Surv(minutes_played, minutes_played < 3960) ~ position + training_load,
-  data = players, dist = "gaussian"
+  data = players,
+  dist = "gaussian"
 )
-out(round(cbind(lm = c(coef(fit_lm), sigma = sigma(fit_lm)),
-                tobit = c(coef(fit_tobit), fit_tobit$scale)), 1), "tobit")
+out(
+  round(
+    cbind(
+      lm = c(coef(fit_lm), sigma = sigma(fit_lm)),
+      tobit = c(coef(fit_tobit), fit_tobit$scale)
+    ),
+    1
+  ),
+  "tobit"
+)
 \end{minted}
 
 \inputminted{text}{output/tobit.txt}
@@ -187,20 +238,34 @@ a better result, whichever cut is used. A multinomial model, which gives each
 cut its own coefficients, tests that assumption.
 
 \begin{minted}{r}
-fit_ord <- MASS::polr(result ~ home_away + opponent_rank, data = matches,
-                      Hess = TRUE)
-fit_multi <- nnet::multinom(result ~ home_away + opponent_rank,
-                            data = matches, trace = FALSE)
+fit_ord <- MASS::polr(
+  result ~ home_away + opponent_rank,
+  data = matches,
+  Hess = TRUE
+)
+fit_multi <- nnet::multinom(
+  result ~ home_away + opponent_rank,
+  data = matches,
+  trace = FALSE
+)
 gap <- deviance(fit_ord) - deviance(fit_multi)
-out(round(exp(cbind(odds_ratio = coef(fit_ord), confint(fit_ord))), 3),
-    "ordinal")
-out(round(c(deviance_gap = gap, df = 2,
-            p = pchisq(gap, 2, lower.tail = FALSE)), 3), "ordinal-check")
+out(
+  round(exp(cbind(odds_ratio = coef(fit_ord), confint(fit_ord))), 3),
+  "ordinal"
+)
+out(
+  round(
+    c(deviance_gap = gap, df = 2, p = pchisq(gap, 2, lower.tail = FALSE)),
+    3
+  ),
+  "ordinal-check"
+)
 
 grid <- expand_grid(home_away = c("Home", "Away"), opponent_rank = c(1, 12, 24))
-out(cbind(as.data.frame(grid),
-          round(predict(fit_ord, grid, type = "probs"), 2)),
-    "ordinal-probabilities")
+out(
+  cbind(as.data.frame(grid), round(predict(fit_ord, grid, type = "probs"), 2)),
+  "ordinal-probabilities"
+)
 \end{minted}
 
 \inputminted{text}{output/ordinal.txt}
@@ -218,7 +283,7 @@ fitted probability of a win is 0.64 at home and 0.26 away.
 \section{Summary}
 
 \begin{itemize}
-  \item \mintinline{r}|prev_injuries| is best described as a negative
+    \item \mintinline{r}|prev_injuries| is best described as a negative
     binomial count recorded as 4 or more.
   \item Underdispersion in goals conceded sharpens the home and opponent
     effects on defence.

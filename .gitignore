@@ -10,6 +10,7 @@ renv/staging/
 
 # latexmk output (PDF, aux, minted cache) for each code/<week>/ document
 code/*/build/
+reports/*/build/
 
 # R build and report output
 *_cache/
@@ -21,17 +22,17 @@ code/*/build/
 .DS_Store
 Thumbs.db
 
-# Editor swap and session files
+# editor swap and session files
 *.swp
 *.swo
 .vim/
 Session.vim
 
-# Claude Code artifacts
+# claude code artifacts
 .claude/
 .remember/
 CLAUDE.md
 
-# Course instruction documents (not ours to version)
+# Course instruction documents
 MTH6134-data-brief.pdf
 MTH6134-group-project-brief.pdf

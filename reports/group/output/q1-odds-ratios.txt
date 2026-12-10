@@ -1,0 +1,5 @@
+                               odds_ratio lower upper
+one more previous injury             1.72  1.43  2.06
+five years older, below age 25       1.40  1.02  1.91
+load +1 at age 28                    1.68  1.33  2.12
+load +1 at age 32                    3.34  1.94  5.77
