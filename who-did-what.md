@@ -101,3 +101,21 @@
 - Investigated associations between match venue and match outcomes.
 - Produced a reproducible R script, four figures and a numerical results file.
 - Documented statistical findings and limitations relevant to Questions 1 and 2.
+
+## Week 9 - Farokh (13 December 2026)
+
+- Completed the Week 9 higher-order contingency tables catch-up analysis using AI-assisted R code.
+- Constructed three-way contingency tables involving age, training load, injury status and previous injury history.
+- Investigated marginal and conditional associations.
+- Calculated stratum-specific odds ratios and 95% confidence intervals.
+- Conducted Mantel-Haenszel tests and calculated adjusted odds ratios.
+- Fitted hierarchical Poisson log-linear models.
+- Investigated complete, joint and conditional independence structures.
+- Compared homogeneous association and saturated models using likelihood ratio tests and AIC.
+- Examined fitted cell frequencies and residual diagnostics.
+- Investigated the equivalence between logistic and log-linear model coefficients.
+- Examined potential Simpson's paradox reversals.
+- Compared grouped and original numerical-predictor logistic regression models.
+- Investigated the limitations of categorising numerical predictors.
+- Produced a reproducible R script, four figures and a numerical results file.
+- Documented additional statistical evidence supporting Question 1.
