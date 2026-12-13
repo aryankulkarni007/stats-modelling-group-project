@@ -119,3 +119,22 @@
 - Investigated the limitations of categorising numerical predictors.
 - Produced a reproducible R script, four figures and a numerical results file.
 - Documented additional statistical evidence supporting Question 1.
+
+## Week 10 - Farokh (13 December 2026)
+
+- Completed the Week 10 specialised models catch-up analysis using AI-assisted R code.
+- Classified football match outcomes as ordered categories.
+- Fitted competing proportional odds regression models.
+- Conducted model selection using AIC and likelihood ratio tests.
+- Calculated adjusted proportional odds ratios and 95% confidence intervals.
+- Investigated the proportional odds assumption using threshold-specific logistic regression models.
+- Compared ordinal and multinomial logistic regression.
+- Calculated predicted match outcome probabilities and ranked probability scores.
+- Verified and constructed matched home-away opponent pairs.
+- Conducted McNemar and exact paired sign tests.
+- Calculated matched odds ratios and confidence intervals.
+- Investigated symmetry using log-linear modelling and simulation.
+- Implemented opponent-level bootstrap sensitivity analysis.
+- Assessed the suitability and limitations of Bradley-Terry modelling for the available dataset.
+- Produced a reproducible R script, four figures and a numerical results file.
+- Documented additional statistical findings and limitations relevant to Question 2.
