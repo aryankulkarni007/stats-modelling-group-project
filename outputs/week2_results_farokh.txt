@@ -1,0 +1,267 @@
+MTH6134 - WEEK 2
+Author: Farokh
+Normal Linear Regression
+
+DATASET DIMENSIONS
+[1] 620   8
+[1] 46  4
+
+MISSING VALUES
+          team       position            age minutes_played 
+             0              0              0              0 
+ training_load  prev_injuries            bmi        injured 
+             0              0              0              0 
+     home_away   goals_scored goals_conceded  opponent_rank 
+             0              0              0              0 
+
+PLAYER SUMMARY
+               team     position       age        minutes_played
+ Dunmore Athletic: 28   DEF:216   Min.   :17.00   Min.   : 105  
+ Ferndale City   : 28   MID:206   1st Qu.:22.00   1st Qu.:2025  
+ Norbury United  : 28   FWD:136   Median :25.00   Median :2544  
+ Ulverton FC     : 28   GK : 62   Mean   :25.06   Mean   :2540  
+ Vale Wanderers  : 28             3rd Qu.:28.00   3rd Qu.:3058  
+ Yorwick United  : 28             Max.   :36.00   Max.   :3960  
+ (Other)         :452                                           
+ training_load   prev_injuries         bmi           injured      
+ Min.   :1.000   Min.   :0.0000   Min.   :19.00   Min.   :0.0000  
+ 1st Qu.:3.000   1st Qu.:0.0000   1st Qu.:22.57   1st Qu.:0.0000  
+ Median :3.000   Median :1.0000   Median :23.60   Median :0.0000  
+ Mean   :3.202   Mean   :0.9032   Mean   :23.52   Mean   :0.1855  
+ 3rd Qu.:4.000   3rd Qu.:1.0000   3rd Qu.:24.50   3rd Qu.:0.0000  
+ Max.   :5.000   Max.   :4.0000   Max.   :27.90   Max.   :1.0000  
+                                                                  
+
+MATCH SUMMARY
+ home_away  goals_scored   goals_conceded   opponent_rank  
+ Away:23   Min.   :0.000   Min.   :0.0000   Min.   : 1.00  
+ Home:23   1st Qu.:0.000   1st Qu.:0.0000   1st Qu.: 6.25  
+           Median :1.000   Median :1.0000   Median :13.00  
+           Mean   :1.304   Mean   :0.8261   Mean   :12.65  
+           3rd Qu.:2.000   3rd Qu.:1.0000   3rd Qu.:18.75  
+           Max.   :8.000   Max.   :3.0000   Max.   :24.00  
+
+SIMPLE MODEL
+
+Call:
+lm(formula = minutes_played ~ age, data = players)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2423.37  -510.94     3.05   516.99  1434.66 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 2616.048    187.259  13.970   <2e-16 ***
+age           -3.023      7.384  -0.409    0.682    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 710.5 on 618 degrees of freedom
+Multiple R-squared:  0.0002712,	Adjusted R-squared:  -0.001346 
+F-statistic: 0.1677 on 1 and 618 DF,  p-value: 0.6823
+
+
+FULL MODEL
+
+Call:
+lm(formula = minutes_played ~ age + position + training_load + 
+    prev_injuries + bmi + injured, data = players)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1722.44  -410.67     8.45   416.93  1558.94 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   2192.652    425.680   5.151 3.50e-07 ***
+age             -1.590      6.388  -0.249    0.803    
+positionMID   -321.825     59.152  -5.441 7.69e-08 ***
+positionFWD   -621.702     66.512  -9.347  < 2e-16 ***
+positionGK     579.494     88.019   6.584 9.89e-11 ***
+training_load  144.776     24.591   5.887 6.47e-09 ***
+prev_injuries  -14.618     23.162  -0.631    0.528    
+bmi              5.144     16.213   0.317    0.751    
+injured          8.147     65.868   0.124    0.902    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 606.1 on 611 degrees of freedom
+Multiple R-squared:  0.2807,	Adjusted R-squared:  0.2713 
+F-statistic: 29.81 on 8 and 611 DF,  p-value: < 2.2e-16
+
+Single term deletions
+
+Model:
+minutes_played ~ age + position + training_load + prev_injuries + 
+    bmi + injured
+              Df Sum of Sq       RSS    AIC F value    Pr(>F)    
+<none>                     224469462 7953.7                      
+age            1     22770 224492233 7951.8  0.0620    0.8035    
+position       3  72917200 297386662 8122.1 66.1596 < 2.2e-16 ***
+training_load  1  12734298 237203761 7985.9 34.6624 6.472e-09 ***
+prev_injuries  1    146327 224615790 7952.1  0.3983    0.5282    
+bmi            1     36985 224506448 7951.8  0.1007    0.7511    
+injured        1      5620 224475083 7951.7  0.0153    0.9016    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+MODEL SELECTION
+Analysis of Variance Table
+
+Model 1: minutes_played ~ position + training_load + injured
+Model 2: minutes_played ~ age + position + training_load + prev_injuries + 
+    bmi + injured
+  Res.Df       RSS Df Sum of Sq      F Pr(>F)
+1    614 224671827                           
+2    611 224469462  3    202365 0.1836 0.9075
+Analysis of Variance Table
+
+Model 1: minutes_played ~ position + training_load
+Model 2: minutes_played ~ position + training_load + injured
+  Res.Df       RSS Df Sum of Sq      F Pr(>F)
+1    615 224673378                           
+2    614 224671827  1    1550.4 0.0042 0.9481
+Analysis of Variance Table
+
+Model 1: minutes_played ~ position + training_load
+Model 2: minutes_played ~ position * training_load
+  Res.Df       RSS Df Sum of Sq      F Pr(>F)
+1    615 224673378                           
+2    612 222903404  3   1769974 1.6199 0.1836
+Analysis of Variance Table
+
+Model 1: minutes_played ~ position + training_load
+Model 2: minutes_played ~ position + factor(training_load)
+  Res.Df       RSS Df Sum of Sq      F Pr(>F)
+1    615 224673378                           
+2    612 224229225  3    444153 0.4041 0.7501
+       df      AIC
+model1  3 9905.310
+model2 10 9715.193
+model3  7 9709.752
+model4  6 9707.756
+model5  9 9708.852
+model6  9 9712.529
+
+FINAL MODEL
+
+Call:
+lm(formula = minutes_played ~ position + training_load, data = players)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1713.72  -415.38     5.11   418.51  1562.40 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    2266.09      85.77  26.422  < 2e-16 ***
+positionMID    -321.57      58.94  -5.456 7.06e-08 ***
+positionFWD    -621.74      66.23  -9.387  < 2e-16 ***
+positionGK      578.47      87.42   6.617 7.99e-11 ***
+training_load   143.54      24.26   5.916 5.49e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 604.4 on 615 degrees of freedom
+Multiple R-squared:  0.2801,	Adjusted R-squared:  0.2754 
+F-statistic: 59.81 on 4 and 615 DF,  p-value: < 2.2e-16
+
+
+95% CONFIDENCE INTERVALS
+                   2.5 %    97.5 %
+(Intercept)   2097.66329 2434.5236
+positionMID   -437.30659 -205.8278
+positionFWD   -751.80980 -491.6677
+positionGK     406.78767  750.1592
+training_load   95.88684  191.1872
+
+DIAGNOSTICS
+Potential outliers:
+named integer(0)
+High leverage observations:
+  2   5  10  19  30  45  57  59  67  77 109 128 143 152 156 168 171 
+  2   5  10  19  30  45  57  59  67  77 109 128 143 152 156 168 171 
+178 205 215 220 223 231 260 277 281 286 301 306 335 337 350 355 374 
+178 205 215 220 223 231 260 277 281 286 301 306 335 337 350 355 374 
+382 396 401 408 423 432 443 446 456 462 478 508 524 525 531 532 535 
+382 396 401 408 423 432 443 446 456 462 478 508 524 525 531 532 535 
+541 542 545 571 572 579 581 606 608 613 614 
+541 542 545 571 572 579 581 606 608 613 614 
+Potentially influential observations:
+ 43 297 466 531 
+ 43 297 466 531 
+
+SENSITIVITY ANALYSIS
+               Original Sensitivity
+(Intercept)   2266.0934   2309.2808
+positionMID   -321.5672   -312.8518
+positionFWD   -621.7387   -618.1826
+positionGK     578.4735    610.8552
+training_load  143.5370    129.6140
+
+BOX-COX TRANSFORMATION
+Estimated lambda: 1.15 
+Approximate 95% confidence interval:
+[1] 0.96 1.36
+
+MEAN PREDICTIONS
+  position training_load     fit     lwr     upr
+1      DEF             3 2696.70 2615.80 2777.61
+2      MID             3 2375.14 2291.76 2458.52
+3      FWD             3 2074.97 1972.61 2177.33
+4       GK             3 3275.18 3123.11 3427.24
+
+INDIVIDUAL PREDICTIONS
+  position training_load     fit     lwr     upr
+1      DEF             3 2696.70 1506.97 3886.43
+2      MID             3 2375.14 1185.24 3565.04
+3      FWD             3 2074.97  883.58 3266.35
+4       GK             3 3275.18 2078.50 4471.85
+
+MODEL LIMITATIONS
+Observed playing time range:
+[1]  105 3960
+Number at observed maximum:
+[1] 16
+Residual SD by position:
+     DEF      MID      FWD       GK 
+577.3111 643.1319 618.1840 522.1987 
+Mean residual by team:
+   Stanwick City   Vale Wanderers      Ironside FC  Hartwell United 
+      -371.02134       -143.78063       -141.42170       -135.82482 
+ Penwick Rangers     Moorfield FC    Ferndale City   Norbury United 
+      -118.08367       -116.87215       -112.58185       -107.11436 
+     Ulverton FC Dunmore Athletic     Grantwick FC      Oldham Vale 
+       -83.36383        -49.96851        -36.15957        -18.97372 
+    Longton City     Kelwick Town   Yorwick United    Elwick Rovers 
+        13.46030         39.03754         89.80272         92.33859 
+  Ashford United     Bramley Town      Westgate FC    Queensbury FC 
+        95.15401        100.36188        101.68145        116.68529 
+    Redwick Town    Casterwick FC    Thornbury AFC  Jarrow Athletic 
+       133.88269        177.97884        226.13511        279.18782 
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2    stats4_4.6.2  
