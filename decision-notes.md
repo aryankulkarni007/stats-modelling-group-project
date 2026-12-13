@@ -36,3 +36,37 @@
 - Investigated injury status as an additional explanatory variable.
 - Acknowledged potential non-constant residual variance, the observed upper boundary in playing time and the limited explanatory power of the model.
 - Used Ai assistance to develop the analysis and preliminary report draft.
+
+## Week 2 - Normal Linear Regression
+
+### Exploratory analysis
+- Explored both the league player dataset (620 observations) and Ashford match dataset (46 observations).
+- Classified variables by type, checked for missing values and produced summary statistics and exploratory plots.
+- Selected minutes played as an approximately continuous response variable for normal linear regression.
+
+### Model selection
+- Fitted a simple linear regression model using age, followed by multiple regression models incorporating player characteristics.
+- Compared six candidate models using nested F-tests and AIC.
+- Removing age, previous injuries and BMI did not significantly worsen model fit (p = 0.908).
+- Injury status provided insufficient evidence of an additional association with playing time (p = 0.948).
+- Retained position and training load in the preferred additive model, which had the lowest AIC (9707.76).
+- Tested the interaction between position and training load but found insufficient evidence to retain it (p = 0.184).
+- Compared numerical and categorical representations of training load. Retained the numerical representation for parsimony (p = 0.750).
+
+### Main findings
+- The preferred model explained approximately 28.0% of the variation in playing time.
+- Relative to defenders, midfielders played approximately 322 fewer minutes, forwards played 622 fewer minutes and goalkeepers played 578 more minutes, after adjusting for training load.
+- A one-unit increase in training load was associated with approximately 144 additional minutes played (95% CI: 96 to 191 minutes), holding position constant.
+
+### Diagnostics and limitations
+- Investigated residuals, normality, constant variance, leverage and Cook's distance.
+- Identified four potentially influential observations and conducted a sensitivity analysis, retaining all observations in the primary model.
+- Investigated a Box-Cox transformation. The estimated lambda was 1.15, with an approximate 95% profile likelihood interval of 0.96 to 1.36. As this included 1, the original response scale was retained.
+- Calculated confidence intervals for expected playing time and prediction intervals for individual players.
+- Identified bounded playing time and potential dependence between players belonging to the same team as limitations.
+- Team-level dependence can be investigated further using mixed-effects models.
+
+### Relevance to the group project
+- Supports Question 3 concerning the factors associated with player playing time.
+- Provides additional exploratory analysis, model comparisons and diagnostic evidence for the final group report.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
