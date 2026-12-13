@@ -35,3 +35,17 @@
 - Generated exploratory, predictive and diagnostic graphs.
 - Uploaded the R script, statistical results, graphs and preliminary report draft.
 - Documented the modelling decisions, findings and limitations.
+
+## Week 2 - Farokh (13 December 2026)
+
+- Completed the Week 2 normal linear regression catch-up analysis using AI-assisted R code.
+- Conducted exploratory analysis of both group project datasets, including variable classification, descriptive statistics and missing value checks.
+- Produced exploratory visualisations for player characteristics and match outcomes.
+- Fitted six candidate normal linear regression models for player playing time.
+- Compared models using AIC and nested F-tests.
+- Investigated interaction effects and alternative representations of training load.
+- Conducted residual diagnostics, leverage checks, Cook's distance analysis and sensitivity analysis.
+- Investigated the suitability of a Box-Cox transformation.
+- Calculated coefficient confidence intervals and confidence and prediction intervals for playing time.
+- Generated a reproducible R script, five figures and a numerical results file.
+- Documented model selection, statistical findings and limitations relevant to Question 3.
