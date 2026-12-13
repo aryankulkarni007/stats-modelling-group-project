@@ -138,3 +138,22 @@
 - Assessed the suitability and limitations of Bradley-Terry modelling for the available dataset.
 - Produced a reproducible R script, four figures and a numerical results file.
 - Documented additional statistical findings and limitations relevant to Question 2.
+
+## Week 11 - Farokh (13 December 2026)
+
+- Completed the Week 11 mixed-effects modelling catch-up analysis using AI-assisted R code.
+- Investigated potential within-team dependence.
+- Fitted binomial random-intercept models for player injury risk.
+- Compared ordinary and mixed-effects logistic regression.
+- Investigated random-effect variance and model singularity.
+- Calculated latent-scale intraclass correlation.
+- Implemented team-clustered standard errors.
+- Calculated age-specific odds ratios with cluster-adjusted confidence intervals.
+- Investigated conditional and population-averaged predictions.
+- Fitted random-intercept and random-slope models for playing time.
+- Investigated maximum likelihood and restricted maximum likelihood estimation.
+- Examined variance components and partial pooling.
+- Produced mixed-model residual and QQ diagnostics.
+- Investigated the limitations of mixed-effects modelling.
+- Produced a reproducible R script, four figures and a numerical results file.
+- Documented additional statistical evidence relevant to Questions 1 and 3.
