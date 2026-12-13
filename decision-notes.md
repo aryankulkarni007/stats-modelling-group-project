@@ -383,3 +383,59 @@
 - The specialised models provide supplementary evidence for Question 2 without replacing the primary Poisson regression analysis.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
 
+## Week 11 - Generalised Linear Mixed Models - 13 December 
+
+
+### Motivation
+- Investigated potential dependence between players belonging to the same team.
+- Extended previous injury risk and playing-time models to account for team-level clustering.
+- Compared ordinary regression models with mixed-effects alternatives rather than assuming that more complex models are necessarily preferable.
+
+### Question 1 - Injury risk
+- Revisited the logistic regression model incorporating age, training load, their interaction and previous injuries.
+- Fitted binomial mixed-effects models with team-specific random intercepts.
+- Compared additive and interaction models.
+- Examined AIC, variance components and model singularity.
+- Calculated the latent-scale intraclass correlation coefficient.
+- Compared fixed-effect estimates and standard errors between ordinary and mixed-effects logistic regression.
+- Investigated whether accounting for team membership changes the substantive conclusions.
+
+### Cluster-adjusted inference
+- Implemented team-clustered sandwich standard errors as an additional sensitivity analysis.
+- Applied a finite-sample correction and used 23 degrees of freedom for approximate inference.
+- Calculated age-specific training load odds ratios with cluster-adjusted 95% confidence intervals.
+- Recognised that estimating a near-zero random-effect variance would not establish complete independence.
+
+### Mixed-model predictions
+- Compared conditional predictions incorporating team random effects with predictions for a typical team.
+- Calculated population-averaged injury probabilities through numerical integration over the random-effect distribution.
+- Examined predicted team-level random intercepts.
+
+### Question 3 - Playing time
+- Revisited the linear regression model incorporating playing position and training load.
+- Fitted random-intercept and random-slope linear mixed models.
+- Investigated whether the relationship between training load and playing time varies across teams.
+- Used maximum likelihood for AIC comparisons.
+- Refitted the random-intercept model using restricted maximum likelihood to estimate variance components.
+- Calculated between-team and within-team variance and intraclass correlation.
+- Compared ordinary and mixed-model coefficient estimates.
+
+### Partial pooling and diagnostics
+- Investigated shrinkage of team-level adjustments through partial pooling.
+- Examined residuals against fitted values, residual distributions by position and normal QQ plots.
+- Investigated random-effect distributions where the estimated variance permitted meaningful assessment.
+- Recognised that singular fits and convergence warnings require statistical interpretation.
+
+### Limitations and model selection
+- Only 24 team clusters are available.
+- Testing zero random-effect variance involves a boundary parameter and requires non-standard inference.
+- Cluster-adjusted standard errors remain approximate.
+- Prefer parsimonious models unless the numerical results and diagnostics justify additional complexity.
+- Final model selection should be confirmed against the saved numerical results.
+- Associations should not be interpreted causally.
+
+### Relevance to the group project
+- Provides evidence for assessing team-level dependence in Questions 1 and 3.
+- Extends previous analyses through mixed-effects modelling and sensitivity analysis.
+- Produced reproducible code, diagnostic figures and numerical results.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
