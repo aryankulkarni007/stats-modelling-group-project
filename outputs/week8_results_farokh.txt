@@ -1,0 +1,264 @@
+MTH6134 - WEEK 8
+Author: Farokh
+Contingency Tables I
+
+INJURY HISTORY TABLE
+          Injury
+History     No Yes Sum
+  None     263  32 295
+  One      138  33 171
+  Two_plus 104  50 154
+  Sum      505 115 620
+
+TRAINING LOAD TABLE
+     Injury
+Load   No Yes Sum
+  1    17   3  20
+  2   118  15 133
+  3   201  38 239
+  4   117  41 158
+  5    52  18  70
+  Sum 505 115 620
+
+POSITION TABLE
+        Injury
+Position  No Yes Sum
+     DEF 182  34 216
+     MID 167  39 206
+     FWD 111  25 136
+     GK   45  17  62
+     Sum 505 115 620
+
+VENUE AND RESULT TABLE
+      Result
+Venue  Loss Draw Win Sum
+  Away   10    6   7  23
+  Home    3    5  15  23
+  Sum    13   11  22  46
+
+EXPECTED HISTORY COUNTS
+          Injury
+History          No      Yes
+  None     240.2823 54.71774
+  One      139.2823 31.71774
+  Two_plus 125.4355 28.56452
+
+MANUAL PEARSON TEST
+     Pearson           df      p_value 
+3.139225e+01 2.000000e+00 1.524965e-07 
+
+ASSOCIATION TESTS
+                Pearson_X2 df    Pearson_p Likelihood_ratio
+History_injury   31.392249  2 1.524965e-07        30.255194
+Load_injury      14.037216  4 7.177219e-03        14.006115
+Position_injury   4.379019  3 2.233388e-01         4.108769
+Venue_result      6.769231  2 3.389067e-02         7.044410
+                        LR_p Simulated_p Minimum_expected
+History_injury  2.692577e-07     0.00005        28.564516
+Load_injury     7.275566e-03     0.00775         3.709677
+Position_injury 2.499561e-01     0.23370        11.500000
+Venue_result    2.953424e-02     0.03040         5.500000
+                Percent_expected_below_5  Cramers_V       Holm_p
+History_injury                         0 0.22501702 6.099858e-07
+Load_injury                           10 0.15046817 2.153166e-02
+Position_injury                        0 0.08404126 2.233388e-01
+Venue_result                           0 0.38361073 6.778135e-02
+
+STANDARDISED RESIDUALS
+          Injury
+History            No        Yes
+  None      4.7000816 -4.7000816
+  One      -0.2964471  0.2964471
+  Two_plus -5.1259327  5.1259327
+    Injury
+Load         No        Yes
+   1  0.4150145 -0.4150145
+   2  2.4338854 -2.4338854
+   3  1.3439387 -1.3439387
+   4 -2.7726159  2.7726159
+   5 -1.6376884  1.6376884
+        Injury
+Position          No         Yes
+     DEF  1.31513859 -1.31513859
+     MID -0.17336584  0.17336584
+     FWD  0.05638157 -0.05638157
+     GK  -1.89427344  1.89427344
+      Result
+Venue        Loss       Draw        Win
+  Away  2.2921778  0.3456595 -2.3613042
+  Home -2.2921778 -0.3456595  2.3613042
+
+LOG-LINEAR MODEL SELECTION
+Analysis of Deviance Table
+
+Model 1: Freq ~ 1
+Model 2: Freq ~ History
+Model 3: Freq ~ History + Injury
+Model 4: Freq ~ History * Injury
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1         5     349.62                          
+2         3     295.04  2   54.573 1.411e-12 ***
+3         2      30.26  1  264.789 < 2.2e-16 ***
+4         0       0.00  2   30.255 2.693e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+    df       AIC
+ll0  1 388.67919
+ll1  3 338.10631
+ll2  4  75.31756
+ll3  6  49.06236
+
+Call:
+glm(formula = Freq ~ History * Injury, family = poisson, data = history_cells)
+
+Coefficients:
+                          Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                5.57215    0.06166  90.365  < 2e-16 ***
+HistoryOne                -0.64490    0.10511  -6.135 8.50e-10 ***
+HistoryTwo_plus           -0.92776    0.11583  -8.009 1.15e-15 ***
+InjuryYes                 -2.10642    0.18722 -11.251  < 2e-16 ***
+HistoryOne:InjuryYes       0.67567    0.26945   2.508   0.0122 *  
+HistoryTwo_plus:InjuryYes  1.37405    0.25430   5.403 6.54e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance:  3.4962e+02  on 5  degrees of freedom
+Residual deviance: -1.8208e-14  on 0  degrees of freedom
+AIC: 49.062
+
+Number of Fisher Scoring iterations: 3
+
+
+OBSERVED AND FITTED COUNTS
+   History Injury Freq Expected_independent Expected_saturated
+1     None     No  263            240.28226                263
+2      One     No  138            139.28226                138
+3 Two_plus     No  104            125.43548                104
+4     None    Yes   32             54.71774                 32
+5      One    Yes   33             31.71774                 33
+6 Two_plus    Yes   50             28.56452                 50
+
+FITTED LOG-MEANS
+          Injury
+History          No      Yes
+  None     5.572154 3.465736
+  One      4.927254 3.496508
+  Two_plus 4.644391 3.912023
+
+ADJUSTED LOG-MEANS
+          Injury
+History            No       Yes
+  None      0.0000000 -2.106418
+  One      -0.6449003 -2.075646
+  Two_plus -0.9277631 -1.660131
+
+INTERACTION VERIFICATION
+                          Difference_of_differences
+HistoryOne:InjuryYes                       0.675672
+HistoryTwo_plus:InjuryYes                  1.374050
+                          Loglinear_coefficient
+HistoryOne:InjuryYes                   0.675672
+HistoryTwo_plus:InjuryYes              1.374050
+
+LOGISTIC AND LOG-LINEAR EQUIVALENCE
+                Logistic Loglinear
+HistoryOne      0.675672  0.675672
+HistoryTwo_plus 1.374050  1.374050
+
+INJURY HISTORY ODDS RATIOS
+                Odds_ratio      2.5 %    97.5 %
+(Intercept)       0.121673 0.08430151 0.1756116
+HistoryOne        1.965353 1.15901901 3.3326575
+HistoryTwo_plus   3.951322 2.40041940 6.5042577
+
+ALTERNATIVE HISTORY REPRESENTATIONS
+Analysis of Deviance Table
+
+Model 1: injured ~ prev_injuries
+Model 2: injured ~ factor(prev_injuries)
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1       618     562.71                     
+2       615     561.83  3  0.88403   0.8293
+                 df      AIC
+history_numeric   2 566.7140
+logistic_history  3 570.4586
+history_factor    5 571.8300
+
+INJURY PROBABILITIES AND EXACT CIs
+  Category Players Injured      Risk   Lower_95  Upper_95
+1     None     295      32 0.1084746 0.07538919 0.1496742
+2      One     171      33 0.1929825 0.13672054 0.2602033
+3 Two_plus     154      50 0.3246753 0.25151804 0.4047305
+  Category Players Injured      Risk   Lower_95  Upper_95
+1        1      20       3 0.1500000 0.03207094 0.3789268
+2        2     133      15 0.1127820 0.06451473 0.1791876
+3        3     239      38 0.1589958 0.11503814 0.2116398
+4        4     158      41 0.2594937 0.19309845 0.3351399
+5        5      70      18 0.2571429 0.16006989 0.3756144
+  Category Players Injured      Risk  Lower_95  Upper_95
+1      DEF     216      34 0.1574074 0.1115391 0.2129541
+2      MID     206      39 0.1893204 0.1382252 0.2495909
+3      FWD     136      25 0.1838235 0.1226357 0.2592850
+4       GK      62      17 0.2741935 0.1685429 0.4023162
+
+VENUE LOG-LINEAR MODELS
+Analysis of Deviance Table
+
+Model 1: Freq ~ Venue + Result
+Model 2: Freq ~ Venue * Result
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)  
+1         2     7.0444                       
+2         0     0.0000  2   7.0444  0.02953 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+HOME AND AWAY WIN ODDS
+      Win
+Venue  No Yes
+  Away 16   7
+  Home  8  15
+
+	Fisher's Exact Test for Count Data
+
+data:  tab_win
+p-value = 0.03768
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+  1.070923 17.722209
+sample estimates:
+odds ratio 
+   4.14044 
+
+
+LIMITATIONS
+Associations are marginal and unadjusted.
+Grouping may discard information.
+Player independence may be affected by team clustering.
+Conditional associations will be investigated in Week 9.
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2    stats4_4.6.2  
