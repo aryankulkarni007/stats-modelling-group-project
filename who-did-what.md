@@ -83,3 +83,21 @@
 - Generated expected goal-count predictions with confidence intervals.
 - Produced a reproducible R script, six figures and a numerical results file.
 - Documented additional statistical findings and limitations relevant to Question 2.
+
+## Week 8 - Farokh (13 December 2026)
+
+- Completed the Week 8 contingency tables catch-up analysis using AI-assisted R code.
+- Constructed contingency tables for injury history, training load, playing position and match outcomes.
+- Manually calculated expected frequencies and Pearson chi-squared statistics.
+- Conducted Pearson, likelihood ratio and Monte Carlo association tests.
+- Calculated Cramer's V and Holm-adjusted p-values.
+- Investigated standardised cell residuals.
+- Fitted competing Poisson log-linear models.
+- Examined interactions using differences of fitted log-means.
+- Verified the equivalence of logistic and log-linear coefficient estimates.
+- Calculated injury odds ratios and 95% confidence intervals.
+- Compared numerical and categorical representations of previous injuries.
+- Calculated injury probabilities with exact binomial confidence intervals.
+- Investigated associations between match venue and match outcomes.
+- Produced a reproducible R script, four figures and a numerical results file.
+- Documented statistical findings and limitations relevant to Questions 1 and 2.
