@@ -1,0 +1,463 @@
+MTH6134 - WEEK 11
+Author: Farokh
+Generalised Linear Mixed Models
+
+DATA SUMMARY
+[1] 620  10
+
+  Ashford United     Bramley Town    Casterwick FC Dunmore Athletic 
+              25               26               24               28 
+   Elwick Rovers    Ferndale City     Grantwick FC  Hartwell United 
+              24               28               27               27 
+     Ironside FC  Jarrow Athletic     Kelwick Town     Longton City 
+              24               26               25               25 
+    Moorfield FC   Norbury United      Oldham Vale  Penwick Rangers 
+              24               28               27               24 
+   Queensbury FC     Redwick Town    Stanwick City    Thornbury AFC 
+              26               24               24               25 
+     Ulverton FC   Vale Wanderers      Westgate FC   Yorwick United 
+              28               28               25               28 
+               team    injured minutes_played Players
+1    Ashford United 0.16000000       2707.760      25
+2      Bramley Town 0.26923077       2587.308      26
+3     Casterwick FC 0.16666667       2708.292      24
+4  Dunmore Athletic 0.14285714       2415.500      28
+5     Elwick Rovers 0.12500000       2592.042      24
+6     Ferndale City 0.10714286       2430.286      28
+7      Grantwick FC 0.44444444       2627.481      27
+8   Hartwell United 0.11111111       2430.852      27
+9       Ironside FC 0.20833333       2465.583      24
+10  Jarrow Athletic 0.19230769       2708.231      26
+11     Kelwick Town 0.20000000       2579.320      25
+12     Longton City 0.28000000       2586.480      25
+13     Moorfield FC 0.08333333       2278.250      24
+14   Norbury United 0.14285714       2484.536      28
+15      Oldham Vale 0.22222222       2566.852      27
+16  Penwick Rangers 0.08333333       2391.958      24
+17    Queensbury FC 0.15384615       2661.462      26
+18     Redwick Town 0.20833333       2802.792      24
+19    Stanwick City 0.16666667       2040.208      24
+20    Thornbury AFC 0.28000000       2777.000      25
+21      Ulverton FC 0.14285714       2584.571      28
+22   Vale Wanderers 0.10714286       2306.571      28
+23      Westgate FC 0.24000000       2607.880      25
+24   Yorwick United 0.21428571       2637.214      28
+
+INJURY LOGISTIC REGRESSION
+
+Call:
+glm(formula = injured ~ age_c * load_c + prev_injuries, family = binomial, 
+    data = players)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -2.23835    0.16950 -13.206  < 2e-16 ***
+age_c          0.07370    0.03130   2.355 0.018530 *  
+load_c         0.21635    0.11620   1.862 0.062622 .  
+prev_injuries  0.52589    0.09198   5.717 1.08e-08 ***
+age_c:load_c   0.11131    0.03068   3.628 0.000285 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 594.71  on 619  degrees of freedom
+Residual deviance: 525.30  on 615  degrees of freedom
+AIC: 535.3
+
+Number of Fisher Scoring iterations: 5
+
+
+INJURY MIXED MODELS
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 9) [glmerMod]
+ Family: binomial  ( logit )
+Formula: injured ~ 1 + (1 | team)
+   Data: players
+Control: control
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    598.6     607.5    -297.3     594.6       618 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-0.5128 -0.4784 -0.4695 -0.4630  2.1598 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ team   (Intercept) 0.02372  0.154   
+Number of obs: 620, groups:  team, 24
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -1.4870     0.1109  -13.41   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 9) [glmerMod]
+ Family: binomial  ( logit )
+Formula: injured ~ age_c + load_c + prev_injuries + (1 | team)
+   Data: players
+Control: control
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    549.3     571.4    -269.6     539.3       615 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-1.4963 -0.4824 -0.3707 -0.2550  4.8340 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ team   (Intercept) 0        0       
+Number of obs: 620, groups:  team, 24
+
+Fixed effects:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -2.19524    0.16795 -13.071  < 2e-16 ***
+age_c          0.10533    0.02908   3.622 0.000292 ***
+load_c         0.32005    0.11028   2.902 0.003705 ** 
+prev_injuries  0.51129    0.09112   5.611 2.01e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) age_c  load_c
+age_c       -0.228              
+load_c      -0.266 -0.029       
+prev_injurs -0.694  0.096  0.002
+optimizer (bobyqa) convergence code: 0 (OK)
+boundary (singular) fit: see help('isSingular')
+
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 9) [glmerMod]
+ Family: binomial  ( logit )
+Formula: injured ~ age_c * load_c + prev_injuries + (1 | team)
+   Data: players
+Control: control
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    537.3     563.9    -262.6     525.3       614 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-1.8102 -0.4670 -0.3406 -0.2618  5.7606 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ team   (Intercept) 0        0       
+Number of obs: 620, groups:  team, 24
+
+Fixed effects:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -2.23835    0.16950 -13.206  < 2e-16 ***
+age_c          0.07370    0.03130   2.355 0.018530 *  
+load_c         0.21635    0.11620   1.862 0.062622 .  
+prev_injuries  0.52589    0.09198   5.717 1.08e-08 ***
+age_c:load_c   0.11131    0.03068   3.628 0.000285 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) age_c  load_c prv_nj
+age_c       -0.112                     
+load_c      -0.151 -0.184              
+prev_injurs -0.706  0.072 -0.035       
+age_c:lod_c -0.191 -0.193 -0.187  0.090
+optimizer (bobyqa) convergence code: 0 (OK)
+boundary (singular) fit: see help('isSingular')
+
+
+INJURY MODEL SELECTION
+               df      AIC
+injury_glm_add  4 547.2698
+injury_glm      5 535.2969
+injury_null     2 598.6133
+injury_ri_add   5 549.2698
+injury_ri       6 537.2969
+Data: players
+Models:
+injury_ri_add: injured ~ age_c + load_c + prev_injuries + (1 | team)
+injury_ri: injured ~ age_c * load_c + prev_injuries + (1 | team)
+              npar    AIC    BIC  logLik -2*log(L)  Chisq Df
+injury_ri_add    5 549.27 571.42 -269.63    539.27          
+injury_ri        6 537.30 563.88 -262.65    525.30 13.973  1
+              Pr(>Chisq)    
+injury_ri_add               
+injury_ri      0.0001855 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+INJURY VARIANCE COMPONENTS
+Team_variance       Team_SD    Latent_ICC 
+            0             0             0 
+Singular model:
+[1] TRUE
+
+INJURY COEFFICIENT COMPARISON
+              Ordinary_GLM Mixed_model     GLM_SE   Mixed_SE
+(Intercept)    -2.23835286 -2.23835286 0.16949629 0.16949630
+age_c           0.07370476  0.07370476 0.03129920 0.03129920
+load_c          0.21635406  0.21635406 0.11620279 0.11620279
+prev_injuries   0.52589236  0.52589236 0.09198363 0.09198363
+age_c:load_c    0.11130555  0.11130555 0.03067601 0.03067601
+
+ODDS RATIOS
+              Odds_ratio   Lower_95  Upper_95
+(Intercept)     0.106634 0.07649227 0.1486531
+age_c           1.076489 1.01243502 1.1445954
+load_c          1.241542 0.98866136 1.5591044
+prev_injuries   1.691968 1.41284363 2.0262368
+age_c:load_c    1.117736 1.05251293 1.1870017
+              Odds_ratio   Lower_95  Upper_95
+(Intercept)     0.106634 0.07649227 0.1486531
+age_c           1.076489 1.01243502 1.1445954
+load_c          1.241542 0.98866136 1.5591044
+prev_injuries   1.691968 1.41284363 2.0262368
+age_c:load_c    1.117736 1.05251293 1.1870017
+
+CLUSTERED STANDARD ERRORS
+                 Estimate Ordinary_SE Clustered_SE      Lower_95
+(Intercept)   -2.23835286  0.16949629   0.14861026 -2.5457766123
+age_c          0.07370476  0.03129920   0.03531669  0.0006466303
+load_c         0.21635406  0.11620279   0.11913640 -0.0300983646
+prev_injuries  0.52589236  0.09198363   0.09361755  0.3322296893
+age_c:load_c   0.11130555  0.03067601   0.02873848  0.0518554674
+                Upper_95      p_value
+(Intercept)   -1.9309291 2.098565e-13
+age_c          0.1467629 4.816602e-02
+load_c         0.4628065 8.242630e-02
+prev_injuries  0.7195550 1.022183e-05
+age_c:load_c   0.1707556 7.706522e-04
+
+AGE-SPECIFIC ODDS RATIOS
+  Age Odds_ratio  Lower_95 Upper_95
+1  20  0.7116467 0.4730377 1.070614
+2  25  1.2415419 0.9703501 1.588526
+3  30  2.1659993 1.5074116 3.112324
+4  35  3.7788116 2.0420726 6.992610
+
+INJURY PREDICTIONS
+  Conditional Typical_team Population_average
+1  0.16084177   0.16084177         0.16084177
+2  0.35429944   0.35429944         0.35429944
+3  0.18571098   0.18571098         0.18571098
+4  0.32593541   0.32593541         0.32593541
+5  0.18103828   0.18103828         0.18103828
+6  0.07909502   0.07909502         0.07909502
+               Team Random_intercept Odds_multiplier
+1    Ashford United                0               1
+2      Bramley Town                0               1
+3     Casterwick FC                0               1
+4  Dunmore Athletic                0               1
+5     Elwick Rovers                0               1
+6     Ferndale City                0               1
+7      Grantwick FC                0               1
+8   Hartwell United                0               1
+9       Ironside FC                0               1
+10  Jarrow Athletic                0               1
+11     Kelwick Town                0               1
+12     Longton City                0               1
+13     Moorfield FC                0               1
+14   Norbury United                0               1
+15      Oldham Vale                0               1
+16  Penwick Rangers                0               1
+17    Queensbury FC                0               1
+18     Redwick Town                0               1
+19    Stanwick City                0               1
+20    Thornbury AFC                0               1
+21      Ulverton FC                0               1
+22   Vale Wanderers                0               1
+23      Westgate FC                0               1
+24   Yorwick United                0               1
+
+PLAYING TIME LINEAR MODEL
+
+Call:
+lm(formula = minutes_played ~ position + load_c, data = players)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1713.72  -415.38     5.11   418.51  1562.40 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2696.70      41.20  65.454  < 2e-16 ***
+positionMID  -321.57      58.94  -5.456 7.06e-08 ***
+positionFWD  -621.74      66.23  -9.387  < 2e-16 ***
+positionGK    578.47      87.42   6.617 7.99e-11 ***
+load_c        143.54      24.26   5.916 5.49e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 604.4 on 615 degrees of freedom
+Multiple R-squared:  0.2801,	Adjusted R-squared:  0.2754 
+F-statistic: 59.81 on 4 and 615 DF,  p-value: < 2.2e-16
+
+
+PLAYING TIME MODEL SELECTION
+              df      AIC
+minutes_lm     6 9707.756
+minutes_ri_ml  7 9707.969
+minutes_rs_ml  9 9711.818
+
+RANDOM-INTERCEPT MODEL
+Linear mixed model fit by REML ['lmerMod']
+Formula: minutes_played ~ position + load_c + (1 | team)
+   Data: players
+
+REML criterion at convergence: 9646.6
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.88172 -0.68959 -0.02368  0.69270  2.63557 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ team     (Intercept)   7319    85.55  
+ Residual             358361   598.63  
+Number of obs: 620, groups:  team, 24
+
+Fixed effects:
+            Estimate Std. Error t value
+(Intercept)  2697.47      44.63  60.440
+positionMID  -321.78      59.06  -5.448
+positionFWD  -620.93      65.96  -9.414
+positionGK    580.42      87.09   6.664
+load_c        140.65      24.31   5.786
+
+Correlation of Fixed Effects:
+            (Intr) pstMID pstFWD pstnGK
+positionMID -0.641                     
+positionFWD -0.569  0.434              
+positionGK  -0.429  0.333  0.297       
+load_c      -0.057 -0.050 -0.045 -0.084
+
+RANDOM-SLOPE MODEL
+Linear mixed model fit by maximum likelihood  ['lmerMod']
+Formula: minutes_played ~ position + load_c + (1 + load_c | team)
+   Data: players
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   9711.8    9751.7   -4846.9    9693.8       611 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.88903 -0.68425 -0.02905  0.70490  2.66304 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr  
+ team     (Intercept)   6642.6  81.50         
+          load_c         152.8  12.36   -1.00 
+ Residual             355959.6 596.62         
+Number of obs: 620, groups:  team, 24
+
+Fixed effects:
+            Estimate Std. Error t value
+(Intercept)  2696.97      44.20  61.015
+positionMID  -319.61      58.81  -5.435
+positionFWD  -620.26      65.75  -9.433
+positionGK    580.99      86.81   6.693
+load_c        140.45      24.35   5.768
+
+Correlation of Fixed Effects:
+            (Intr) pstMID pstFWD pstnGK
+positionMID -0.645                     
+positionFWD -0.573  0.436              
+positionGK  -0.432  0.334  0.298       
+load_c      -0.097 -0.051 -0.045 -0.084
+optimizer (nloptwrap) convergence code: 0 (OK)
+boundary (singular) fit: see help('isSingular')
+
+
+Random-slope singularity:
+[1] TRUE
+Data: players
+Models:
+minutes_ri_ml: minutes_played ~ position + load_c + (1 | team)
+minutes_rs_ml: minutes_played ~ position + load_c + (1 + load_c | team)
+              npar    AIC    BIC  logLik -2*log(L)  Chisq Df
+minutes_ri_ml    7 9708.0 9739.0 -4847.0    9694.0          
+minutes_rs_ml    9 9711.8 9751.7 -4846.9    9693.8 0.1512  2
+              Pr(>Chisq)
+minutes_ri_ml           
+minutes_rs_ml     0.9272
+
+PLAYING TIME VARIANCE COMPONENTS
+Between_team_variance  Within_team_variance                   ICC 
+         7.319003e+03          3.583606e+05          2.001480e-02 
+
+PLAYING TIME COEFFICIENTS
+            Ordinary_LM Mixed_model    LM_SE Mixed_SE
+(Intercept)   2696.7046   2697.4656 41.19970 44.63038
+positionMID   -321.5672   -321.7779 58.93558 59.06137
+positionFWD   -621.7387   -620.9276 66.23340 65.95676
+positionGK     578.4735    580.4234 87.42401 87.09297
+load_c         143.5370    140.6526 24.26392 24.30845
+
+PARTIAL POOLING
+               Team Unpooled_adjustment Random_intercept
+1    Ashford United            95.15401        31.773222
+2      Bramley Town           100.36188        34.858087
+3     Casterwick FC           177.97884        58.327251
+4  Dunmore Athletic           -49.96851       -18.437099
+5     Elwick Rovers            92.33859        30.281169
+6     Ferndale City          -112.58185       -41.610020
+7      Grantwick FC           -36.15957       -12.690004
+8   Hartwell United          -135.82482       -48.249217
+9       Ironside FC          -141.42170       -46.436554
+10  Jarrow Athletic           279.18782        96.595383
+11     Kelwick Town            39.03754        13.219801
+12     Longton City            13.46030         4.841840
+13     Moorfield FC          -116.87215       -38.697187
+14   Norbury United          -107.11436       -39.158626
+15      Oldham Vale           -18.97372        -6.999687
+16  Penwick Rangers          -118.08367       -39.077432
+17    Queensbury FC           116.68529        40.277158
+18     Redwick Town           133.88269        44.049473
+19    Stanwick City          -371.02134      -122.695232
+20    Thornbury AFC           226.13511        76.492847
+21      Ulverton FC           -83.36383       -30.114988
+22   Vale Wanderers          -143.78063       -52.769559
+23      Westgate FC           101.68145        33.865818
+24   Yorwick United            89.80272        32.353554
+
+LIMITATIONS
+Only 24 team clusters are available.
+Zero variance does not prove independence.
+Random-effect variance tests are non-standard.
+Random effects require distributional assumptions.
+Clustered standard errors are approximate.
+Associations should not be interpreted causally.
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+other attached packages:
+[1] lme4_2.1-0   Matrix_1.7-6 nnet_7.3-21  MASS_7.3-66 
+
+loaded via a namespace (and not attached):
+ [1] lattice_0.23-1   splines_4.6.2    stats4_4.6.2    
+ [4] Rdpack_2.6.6     nloptr_2.2.1     grid_4.6.2      
+ [7] reformulas_0.4.4 compiler_4.6.2   boot_1.3-32     
+[10] rbibutils_2.4.1  tools_4.6.2      nlme_3.1-171    
+[13] minqa_1.2.8      Rcpp_1.1.2      
