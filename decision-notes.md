@@ -37,7 +37,7 @@
 - Acknowledged potential non-constant residual variance, the observed upper boundary in playing time and the limited explanatory power of the model.
 - Used Ai assistance to develop the analysis and preliminary report draft.
 
-## Week 2 - Normal Linear Regression
+## Week 2 - Normal Linear Regression 13 December 
 
 ### Exploratory analysis
 - Explored both the league player dataset (620 observations) and Ashford match dataset (46 observations).
@@ -71,7 +71,7 @@
 - Provides additional exploratory analysis, model comparisons and diagnostic evidence for the final group report.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
 
-## Week 3 - Introduction to Generalised Linear Models
+## Week 3 - Introduction to Generalised Linear Model - 13 December 
 
 ### Response variables and model choice
 - Investigated appropriate response distributions and link functions for both group project datasets.
@@ -107,7 +107,7 @@
 - Identifies possible underdispersion in goals conceded for further investigation.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
 
-## Week 5 - Residuals and Diagnostics
+## Week 5 - Residuals and Diagnostics - 13 December
 
 
 ### Model selection and nonlinear effects
@@ -150,7 +150,7 @@
 - Produced reproducible R code, diagnostic figures and numerical results.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
 
-## Week 6 - Poisson Regression
+## Week 6 - Poisson Regression - 13 December 
 
 
 ### Exploratory analysis
@@ -204,7 +204,7 @@
 - Identified influential observations, possible underdispersion and the limited sample size as important limitations.
 - Developed the R code and analytical workflow with AI assistance and executed the analysis in RStudio.
 
-- ## Week 8 Farokh - Contingency Tables I
+- ## Week 8 Farokh - Contingency Tables I - 13 December 
 
 
 ### Exploratory contingency tables
@@ -257,7 +257,7 @@
 - Provides supporting exploratory evidence for Questions 1 and 2.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
 
-## Week 9 Farokh - Contingency Tables II
+## Week 9 Farokh - Contingency Tables II - 13 December 
 
 
 ### Higher-order contingency tables
@@ -314,3 +314,72 @@
 - Potential within-team dependence remains an important limitation.
 - Provides additional justification for retaining the original continuous-variable injury model in Question 1.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+- ## Week 10 - Specialised Models - 13 December 
+
+
+### Ordinal response modelling
+- Classified match outcomes into three naturally ordered categories: loss, draw and win.
+- Selected proportional odds logistic regression to exploit the ordering of match outcomes.
+- Ashford won 15 of 23 home matches compared with 7 of 23 away matches.
+- Centred opponent rank at 12.5 and expressed it in five-position units.
+
+### Model selection
+- Compared venue-only, rank-only, additive, interaction and quadratic proportional odds models.
+- The additive model had the lowest AIC among the candidate models:
+  - Venue only: 95.816.
+  - Rank only: 96.498.
+  - Additive: 90.873.
+  - Interaction: 92.597.
+  - Quadratic: 92.860.
+- Found insufficient evidence to retain the venue-rank interaction (p = 0.600).
+- Found insufficient evidence to retain the quadratic rank term (p = 0.910).
+- Retained the additive proportional odds model for parsimony and interpretation.
+- Compared the ordinal model with multinomial logistic regression (AIC = 93.115).
+- The ordinal model achieved a lower AIC while requiring fewer parameters.
+
+### Odds ratios and interpretation
+- Home matches were associated with higher odds of achieving a better outcome after adjustment for opponent rank.
+- The estimated proportional odds ratio for home versus away was 5.253 (95% CI: 1.538 to 17.940).
+- A five-position increase in opponent rank was associated with an odds ratio of 1.804 (95% CI: 1.140 to 2.855).
+- Higher numerical opponent rank represents a weaker opponent.
+- Recognised the substantial uncertainty associated with the relatively small match dataset.
+- Calculated predicted probabilities of losses, draws and wins across opponent ranks.
+
+### Proportional odds assumption
+- Fitted separate binary logistic models for avoiding defeat and winning.
+- Compared threshold-specific coefficients with the proportional odds estimates.
+- Recognised that the threshold-specific estimates are correlated because they use the same observations.
+- Treated these comparisons as descriptive diagnostics rather than a formal test of proportional odds.
+- Calculated ranked probability scores for the ordinal and multinomial models.
+- Recognised that in-sample prediction scores do not establish performance on unseen matches.
+
+### Matched-pair analysis
+- Verified that each of the 23 opponents was played once at home and once away.
+- Matched fixtures using opponent rank.
+- Eleven opponents were beaten only at home, while three were beaten only away.
+- The exact McNemar test for wins versus non-wins gave p = 0.05737.
+- The estimated matched odds ratio was 3.667.
+- Compared all ordered match outcomes:
+  - Better outcome at home: 12 opponents.
+  - Worse outcome at home: 3 opponents.
+  - Unchanged outcome: 8 opponents.
+- The exact paired sign test gave p = 0.03516.
+- Recognised that the two tests address different hypotheses and reported both results.
+- The paired analyses provide supplementary evidence of home advantage, although statistical evidence depends on the outcome definition.
+
+### Symmetry and bootstrap analysis
+- Fitted a Poisson log-linear symmetry model to paired match outcomes.
+- Implemented a simulation-based symmetry test to address sparse cell frequencies.
+- Implemented 499 opponent-level bootstrap resamples, retaining home and away fixtures together.
+- Used bootstrap intervals to investigate sensitivity to potential within-opponent dependence.
+- Recognised the limitations of having only 23 opponent clusters.
+
+### Limitations and relevance
+- Ordinal outcomes discard information about the number of goals scored and conceded.
+- Opponent rank is measured at the end of the season and should not be interpreted as an independent causal determinant.
+- Multiple exploratory tests require cautious interpretation.
+- A full Bradley-Terry league ranking was not attempted because the dataset contains only Ashford's fixtures rather than all league contests.
+- The specialised models provide supplementary evidence for Question 2 without replacing the primary Poisson regression analysis.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
