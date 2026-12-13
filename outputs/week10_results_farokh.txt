@@ -1,0 +1,336 @@
+MTH6134 - WEEK 10
+Author: Farokh
+Specialised Models
+
+MATCH OUTCOMES
+      
+       Loss Draw Win
+  Away   10    6   7
+  Home    3    5  15
+
+ORDINAL MODEL SELECTION
+              df      AIC
+ordinal_venue  3 95.81584
+ordinal_rank   3 96.49776
+ordinal_add    4 90.87258
+ordinal_int    5 92.59737
+ordinal_quad   5 92.85992
+Likelihood ratio tests of ordinal regression models
+
+Response: Result
+          Model Resid. df Resid. Dev   Test    Df LR stat.
+1         Venue        43   89.81584                      
+2 Venue + rank5        42   82.87258 1 vs 2     1  6.94326
+      Pr(Chi)
+1            
+2 0.008413566
+Likelihood ratio tests of ordinal regression models
+
+Response: Result
+          Model Resid. df Resid. Dev   Test    Df LR stat.
+1         rank5        43   90.49776                      
+2 Venue + rank5        42   82.87258 1 vs 2     1 7.625174
+      Pr(Chi)
+1            
+2 0.005755911
+Likelihood ratio tests of ordinal regression models
+
+Response: Result
+          Model Resid. df Resid. Dev   Test    Df  LR stat.   Pr(Chi)
+1 Venue + rank5        42   82.87258                                 
+2 Venue * rank5        41   82.59737 1 vs 2     1 0.2752168 0.5998536
+Likelihood ratio tests of ordinal regression models
+
+Response: Result
+                       Model Resid. df Resid. Dev   Test    Df
+1              Venue + rank5        42   82.87258             
+2 Venue + rank5 + I(rank5^2)        41   82.85992 1 vs 2     1
+    LR stat.   Pr(Chi)
+1                     
+2 0.01266304 0.9104031
+
+PROPORTIONAL ODDS MODEL
+Call:
+polr(formula = Result ~ Venue + rank5, data = matches, Hess = TRUE, 
+    method = "logistic")
+
+Coefficients:
+           Value Std. Error t value
+VenueHome 1.6588     0.6267   2.647
+rank5     0.5899     0.2342   2.518
+
+Intercepts:
+          Value   Std. Error t value
+Loss|Draw -0.2971  0.4323    -0.6872
+Draw|Win   1.0111  0.4557     2.2188
+
+Residual Deviance: 82.87258 
+AIC: 90.87258 
+
+ODDS RATIOS AND CONFIDENCE INTERVALS
+       Term  Estimate Odds_ratio Lower_95  Upper_95      Wald_p
+1 VenueHome 1.6588009   5.253008 1.538109 17.940277 0.008119389
+2     rank5 0.5899345   1.803870 1.139755  2.854954 0.011787422
+
+ESTIMATED CUT-POINTS
+ Loss|Draw   Draw|Win 
+-0.2970568  1.0110847 
+
+PROPORTIONAL ODDS DIAGNOSTICS
+          Draw_or_win       Win Proportional_odds
+VenueHome   2.0104214 1.5869353         1.6588009
+rank5       0.8167001 0.4420816         0.5899345
+          Odds_ratio Lower_95  Upper_95
+VenueHome   7.466463 1.381916 40.341131
+rank5       2.263020 1.208934  4.236176
+          Odds_ratio  Lower_95  Upper_95
+VenueHome   4.888744 1.3126867 18.206791
+rank5       1.555943 0.9647027  2.509538
+
+MULTINOMIAL COMPARISON
+                 Model Parameters Log_likelihood      AIC
+1    Proportional odds          4      -41.43629 90.87258
+2 Multinomial logistic          6      -40.55744 93.11487
+Call:
+multinom(formula = ResultNominal ~ Venue + rank5, data = matches, 
+    Hess = TRUE, trace = FALSE)
+
+Coefficients:
+     (Intercept) VenueHome     rank5
+Draw  -0.4242530  1.392103 0.7441680
+Win   -0.3470982  2.394562 0.8688969
+
+Std. Errors:
+     (Intercept) VenueHome     rank5
+Draw   0.5669996 0.9815136 0.3588908
+Win    0.5612705 0.9279387 0.3445599
+
+Residual Deviance: 81.11487 
+AIC: 93.11487 
+
+PREDICTION SCORES
+    Ordinal Multinomial 
+  0.1773984   0.1763115 
+
+SELECTED PREDICTED PROBABILITIES
+  opponent_rank Venue rank5       Loss      Draw       Win
+1             5  Away  -1.5 0.64287054 0.2265661 0.1305634
+2            12  Away  -0.1 0.44076367 0.3038481 0.2553882
+3            20  Away   1.5 0.23470023 0.2968037 0.4684961
+4             5  Home  -1.5 0.25522134 0.3037986 0.4409800
+5            12  Home  -0.1 0.13046379 0.2264642 0.6430720
+6            20  Home   1.5 0.05516094 0.1224500 0.8223890
+
+ALL PREDICTED PROBABILITIES
+   opponent_rank Venue rank5       Loss       Draw        Win
+1              1  Away  -2.3 0.74265092 0.17169829 0.08565079
+2              2  Away  -2.1 0.71946426 0.18518172 0.09535402
+3              3  Away  -1.9 0.69504637 0.19892459 0.10602904
+4              4  Away  -1.7 0.66947952 0.21277689 0.11774359
+5              5  Away  -1.5 0.64287054 0.22656606 0.13056340
+6              6  Away  -1.3 0.61535018 0.24009951 0.14455032
+7              7  Away  -1.1 0.58707127 0.25316844 0.15976029
+8              8  Away  -0.9 0.55820599 0.26555303 0.17624098
+9             10  Away  -0.5 0.49947763 0.28737413 0.21314824
+10            11  Away  -0.3 0.47001692 0.29637791 0.23360517
+11            12  Away  -0.1 0.44076367 0.30384811 0.25538822
+12            13  Away   0.1 0.41191603 0.30961952 0.27846444
+13            14  Away   0.3 0.38366116 0.31356092 0.30277792
+14            15  Away   0.5 0.35617059 0.31558090 0.32824852
+15            16  Away   0.7 0.32959643 0.31563206 0.35477151
+16            17  Away   0.9 0.30406859 0.31371321 0.38221820
+17            18  Away   1.1 0.27969304 0.30986938 0.41043758
+18            19  Away   1.3 0.25655120 0.30418978 0.43925901
+19            20  Away   1.5 0.23470023 0.29680372 0.46849605
+20            21  Away   1.7 0.21417420 0.28787480 0.49795100
+21            22  Away   1.9 0.19498593 0.27759389 0.52742018
+22            23  Away   2.1 0.17712928 0.26617121 0.55669951
+23            24  Away   2.3 0.16058172 0.25382813 0.58559015
+24             1  Home  -2.3 0.35457061 0.31563898 0.32979040
+25             2  Home  -2.1 0.32805500 0.31557311 0.35637189
+26             3  Home  -1.9 0.30259266 0.31353860 0.38386874
+27             4  Home  -1.7 0.27828812 0.30958320 0.41212868
+28             5  Home  -1.5 0.25522134 0.30379862 0.44098004
+29             6  Home  -1.3 0.23344806 0.29631637 0.47023557
+30             7  Home  -1.1 0.21300107 0.28730187 0.49969706
+31             8  Home  -0.9 0.19389197 0.27694737 0.52916066
+32            10  Home  -0.5 0.15964250 0.25307346 0.58728403
+33            11  Home  -0.3 0.14444181 0.24000027 0.61555791
+34            12  Home  -0.1 0.13046379 0.22646417 0.64307204
+35            13  Home   0.1 0.11765244 0.21267385 0.66967371
+36            14  Home   0.3 0.10594587 0.19882175 0.69523238
+37            15  Home   0.5 0.09527833 0.18508028 0.71964139
+38            16  Home   0.7 0.08558207 0.17159929 0.74281864
+39            17  Home   0.9 0.07678883 0.15850487 0.76470629
+40            18  Home   1.1 0.06883106 0.14589928 0.78526966
+41            19  Home   1.3 0.06164290 0.13386174 0.80449536
+42            20  Home   1.5 0.05516094 0.12245002 0.82238904
+43            21  Home   1.7 0.04932476 0.11170245 0.83897279
+44            22  Home   1.9 0.04407725 0.10164029 0.85428246
+45            23  Home   2.1 0.03936490 0.09227016 0.86836495
+46            24  Home   2.3 0.03513782 0.08358657 0.88127561
+
+MATCHED OPPONENT STRUCTURE
+    
+     Away Home
+  1     1    1
+  2     1    1
+  3     1    1
+  4     1    1
+  5     1    1
+  6     1    1
+  7     1    1
+  8     1    1
+  10    1    1
+  11    1    1
+  12    1    1
+  13    1    1
+  14    1    1
+  15    1    1
+  16    1    1
+  17    1    1
+  18    1    1
+  19    1    1
+  20    1    1
+  21    1    1
+  22    1    1
+  23    1    1
+  24    1    1
+   Opponent_rank Away_result Home_result Away_win Home_win Difference
+1              1        Loss         Win        0        1          2
+2              2        Loss        Loss        0        0          0
+3              3        Loss        Loss        0        0          0
+4              4        Loss         Win        0        1          2
+5              5        Loss         Win        0        1          2
+6              6         Win         Win        1        1          0
+7              7        Draw        Draw        0        0          0
+8              8        Loss         Win        0        1          2
+9             10        Draw         Win        0        1          1
+10            11         Win        Loss        1        0         -2
+11            12         Win        Draw        1        0         -1
+12            13        Loss         Win        0        1          2
+13            14        Draw         Win        0        1          1
+14            15        Loss        Draw        0        0          1
+15            16        Draw         Win        0        1          1
+16            17        Draw        Draw        0        0          0
+17            18         Win        Draw        1        0         -1
+18            19        Loss         Win        0        1          2
+19            20         Win         Win        1        1          0
+20            21        Draw         Win        0        1          1
+21            22        Loss         Win        0        1          2
+22            23         Win         Win        1        1          0
+23            24         Win         Win        1        1          0
+
+MCNEMAR TEST
+    Home
+Away  0  1
+   0  5 11
+   1  3  4
+
+	McNemar's Chi-squared test with continuity correction
+
+data:  win_pairs
+McNemar's chi-squared = 3.5, df = 1, p-value = 0.06137
+
+
+	Exact binomial test
+
+data:  home_only and discordant
+number of successes = 11, number of trials = 14, p-value =
+0.05737
+alternative hypothesis: true probability of success is not equal to 0.5
+95 percent confidence interval:
+ 0.4920243 0.9534207
+sample estimates:
+probability of success 
+             0.7857143 
+
+
+MATCHED ODDS RATIO
+  Estimate   Lower_95   Upper_95 
+ 3.6666667  0.9685982 20.4687696 
+
+ORDERED PAIRED OUTCOMES
+Better_at_home  Worse_at_home      Unchanged 
+            12              3              8 
+
+	Exact binomial test
+
+data:  better and better + worse
+number of successes = 12, number of trials = 15, p-value =
+0.03516
+alternative hypothesis: true probability of success is not equal to 0.5
+95 percent confidence interval:
+ 0.5191089 0.9566880
+sample estimates:
+probability of success 
+                   0.8 
+
+
+SYMMETRY MODEL
+      Home
+Away   Loss Draw Win
+  Loss    2    1   7
+  Draw    0    2   4
+  Win     1    2   4
+  Away Home Freq Symmetry Expected_symmetry
+1 Loss Loss    2      1_1               2.0
+2 Draw Loss    0      1_2               0.5
+3  Win Loss    1      1_3               4.0
+4 Loss Draw    1      1_2               0.5
+5 Draw Draw    2      2_2               2.0
+6  Win Draw    2      2_3               3.0
+7 Loss  Win    7      1_3               4.0
+8 Draw  Win    4      2_3               3.0
+9  Win  Win    4      3_3               4.0
+     Deviance            df Approximate_p 
+    7.1279228     3.0000000     0.0679303 
+
+SIMULATION-BASED SYMMETRY TEST
+  Statistic Simulated_p 
+   6.166667    0.075600 
+
+PAIRED BOOTSTRAP
+Successful  Attempted 
+       499        499 
+          Lower_95  Upper_95
+VenueHome 1.643844 27.770451
+rank5     1.212351  3.056936
+
+LIMITATIONS
+Only 46 matches and 23 opponent pairs.
+Ordinal outcomes discard goal-count information.
+Opponent rank is measured at the end of the season.
+Ordinal model assumes proportional odds.
+Paired tests address different outcome definitions.
+Multiple exploratory tests require caution.
+Full league Bradley-Terry rankings are unsupported.
+Associations should not be interpreted causally.
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+other attached packages:
+[1] nnet_7.3-21 MASS_7.3-66
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2    stats4_4.6.2  
