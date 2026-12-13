@@ -106,3 +106,46 @@
 - Confirms the relationship between normal linear regression and Gaussian GLMs for Question 3.
 - Identifies possible underdispersion in goals conceded for further investigation.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+## Week 5 - Residuals and Diagnostics
+
+
+### Model selection and nonlinear effects
+- Revisited the Week 4 binomial logistic regression analysis of player injury risk.
+- Centred age at 25 years and training load at 3 to improve coefficient interpretation.
+- Compared additive and interaction models using a likelihood ratio test and AIC.
+- Found strong evidence supporting the age and training load interaction (p = 0.000185).
+- The interaction model reduced AIC from 547.270 to 535.297.
+- Investigated quadratic terms for age, training load and previous injuries.
+- Found insufficient evidence to retain quadratic age (p = 0.652), quadratic training load (p = 0.460) or quadratic previous injuries (p = 0.472).
+- A joint likelihood ratio test for all three quadratic terms also provided insufficient evidence of improvement (p = 0.732).
+- Retained the original interaction model for parsimony.
+
+### Residual diagnostics and calibration
+- Examined Pearson, deviance and standardised deviance residuals.
+- Recognised that individual binary observations produce structured residual patterns, limiting the interpretation of conventional residual plots.
+- Constructed binned residual plots for the additive and interaction models using groups of similar fitted probabilities.
+- Compared observed injury proportions with predicted probabilities using a calibration plot.
+- Calculated Brier scores to compare in-sample prediction accuracy.
+- The Brier score improved from 0.1346 for the additive model to 0.1305 for the interaction model.
+- Recognised that in-sample calibration and prediction accuracy do not establish performance on unseen observations.
+
+### Influence and sensitivity analysis
+- Investigated observation leverage and Cook's distance.
+- Examined the five most influential observations.
+- Temporarily excluded the three most influential observations to assess coefficient stability.
+- The age and training load interaction coefficient remained positive, changing from approximately 0.1113 to 0.1182.
+- The main findings were therefore reasonably stable under this sensitivity analysis.
+- Retained all observations in the primary analysis rather than excluding potentially influential observations without justification.
+
+### Team-level structure
+- Compared observed and predicted injury rates across the 24 teams.
+- Identified team-level residual variation as a potential area for further investigation.
+- Recommended investigating within-team dependence using mixed-effects models in Week 11.
+
+### Relevance to the group project
+- Provides additional model selection and diagnostic evidence supporting Question 1.
+- Supports retaining the age and training load interaction without additional polynomial terms.
+- Calculated age-specific training load odds ratios and corresponding 95% confidence intervals.
+- Produced reproducible R code, diagnostic figures and numerical results.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
