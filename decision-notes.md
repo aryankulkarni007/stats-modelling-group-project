@@ -203,3 +203,56 @@
 - Generated expected goal-count curves with 95% confidence intervals.
 - Identified influential observations, possible underdispersion and the limited sample size as important limitations.
 - Developed the R code and analytical workflow with AI assistance and executed the analysis in RStudio.
+
+- ## Week 8 Farokh - Contingency Tables I
+
+
+### Exploratory contingency tables
+- Investigated associations between injury status, previous injuries, training load and playing position.
+- Categorised previous injuries into none, one, and two or more.
+- Constructed contingency tables and calculated observed frequencies, expected frequencies and row percentages.
+- Calculated the Pearson chi-squared statistic manually and compared it with the R implementation.
+
+### Statistical tests
+- Found strong evidence of an association between previous injury history and current injury status (X-squared = 31.392, df = 2, p = 1.525e-7).
+- Found evidence of an association between training load and injury status (p = 0.00718).
+- Found insufficient evidence of a marginal association between playing position and injury status (p = 0.22334).
+- Investigated Monte Carlo tests because small expected frequencies can affect the reliability of asymptotic tests.
+- Calculated Cramer's V to assess association strength.
+- Applied Holm correction to account for multiple exploratory comparisons.
+- Injury history and training load remained statistically significant after Holm correction.
+
+### Injury history and risk
+- Observed injury rates increased with previous injury history:
+  - No previous injuries: 10.85%.
+  - One previous injury: 19.30%.
+  - Two or more previous injuries: 32.47%.
+- Relative to players without previous injuries, players with one previous injury had an estimated odds ratio of 1.965 (95% CI: 1.159 to 3.333).
+- Players with two or more previous injuries had an estimated odds ratio of 3.951 (95% CI: 2.400 to 6.504).
+- These estimates are unadjusted associations and should not be interpreted causally.
+- Calculated exact binomial confidence intervals for injury proportions.
+
+### Log-linear modelling
+- Fitted intercept-only, main-effect, independence and saturated Poisson log-linear models.
+- Compared models using likelihood ratio tests and AIC.
+- Investigated fitted and expected cell frequencies.
+- Examined interaction coefficients using differences of fitted log-means.
+- Verified the equivalence between logistic regression coefficients and corresponding log-linear interaction coefficients.
+- Compared numerical and categorical representations of previous injuries.
+- The likelihood ratio test provided insufficient evidence of departure from a linear logit relationship (p = 0.8293).
+- Retaining previous injuries as a numerical predictor is therefore a reasonable parsimonious option.
+
+### Match venue and outcomes
+- Classified match outcomes as wins, draws or losses.
+- Ashford won 15 of 23 home matches compared with 7 of 23 away matches.
+- The unadjusted Pearson test indicated an association between venue and match outcome (p = 0.03389).
+- This association did not remain statistically significant after Holm correction.
+- Investigated the odds of winning at home compared with away using Fisher's exact test.
+
+### Limitations and relevance
+- Two-way contingency tables describe marginal associations without controlling for other explanatory variables.
+- Categorisation may discard information from numerical predictors.
+- Potential within-team dependence may affect the independence assumption.
+- Conditional associations will be investigated in Week 9.
+- Provides supporting exploratory evidence for Questions 1 and 2.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
