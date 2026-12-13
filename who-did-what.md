@@ -65,3 +65,21 @@
 - Calculated age-specific training load odds ratios with 95% confidence intervals.
 - Generated a reproducible R script, five diagnostic figures and a numerical results file.
 - Documented additional statistical evidence and limitations relevant to Question 1.
+
+- ## Week 6 - Farokh (13 December 2026)
+
+- Completed the Week 6 Poisson regression catch-up analysis using AI-assisted R code.
+- Investigated distributions of goals scored and goals conceded.
+- Compared home and away scoring and conceding rates.
+- Fitted competing Poisson regression models incorporating venue, opponent rank, interactions and quadratic terms.
+- Conducted model selection using likelihood ratio tests and AIC.
+- Compared log and square-root link functions.
+- Calculated adjusted rate ratios and 95% confidence intervals.
+- Investigated conditional dispersion and fitted quasi-Poisson sensitivity models.
+- Implemented Poisson exposure-offset models using aggregated match counts.
+- Conducted residual diagnostics, leverage checks and Cook's distance analysis.
+- Investigated the sensitivity of regression estimates to influential matches.
+- Implemented simulation-based goodness-of-fit checks using 999 simulations per response.
+- Generated expected goal-count predictions with confidence intervals.
+- Produced a reproducible R script, six figures and a numerical results file.
+- Documented additional statistical findings and limitations relevant to Question 2.
