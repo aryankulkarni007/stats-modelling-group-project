@@ -70,3 +70,39 @@
 - Supports Question 3 concerning the factors associated with player playing time.
 - Provides additional exploratory analysis, model comparisons and diagnostic evidence for the final group report.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+## Week 3 - Introduction to Generalised Linear Models
+
+### Response variables and model choice
+- Investigated appropriate response distributions and link functions for both group project datasets.
+- Identified Gaussian regression with an identity link as a candidate for playing time, binomial regression with a logit link for injury status, and Poisson regression with a log link for goal counts.
+- Examined response distributions and their mean-variance relationships.
+- The overall injury rate was 18.55%.
+- Goals scored had a mean of 1.304 and variance of 1.994, while goals conceded had a mean of 0.826 and variance of 0.636.
+
+### Comparison of linear models and GLMs
+- Confirmed that normal linear regression and a Gaussian GLM with an identity link produce equivalent coefficient estimates and fitted values.
+- Compared normal linear regression with binomial logistic regression for injury status.
+- The linear injury model generated 20 invalid fitted probabilities, with a minimum of -0.0695.
+- The binomial GLM produced fitted probabilities between 0.0303 and 0.6913, all within the valid probability range.
+- Compared normal linear regression with Poisson regression for goals scored.
+- The Poisson log link ensures positive fitted expected goal counts.
+
+### Preliminary dispersion assessment
+- The Pearson dispersion estimate for goals scored was 0.9904, consistent with the Poisson variance assumption.
+- The corresponding estimate for goals conceded was 0.5750, suggesting possible underdispersion.
+- These findings require further diagnostic assessment before finalising the count models.
+
+### Iteratively Reweighted Least Squares (IWLS)
+- Implemented the Poisson IWLS algorithm manually using the Ashford match dataset.
+- Estimated regression coefficients using successive weighted least squares updates.
+- Used the Fisher information matrix to calculate coefficient standard errors.
+- Compared manual estimates and standard errors against R's glm() output.
+- Examined convergence history and the score equations at convergence.
+- Retained glm() as the practical fitting method for subsequent analyses.
+
+### Relevance to the group project
+- Provides statistical justification for the binomial model in Question 1 and the Poisson models in Question 2.
+- Confirms the relationship between normal linear regression and Gaussian GLMs for Question 3.
+- Identifies possible underdispersion in goals conceded for further investigation.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
