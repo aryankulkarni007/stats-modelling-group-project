@@ -256,3 +256,61 @@
 - Conditional associations will be investigated in Week 9.
 - Provides supporting exploratory evidence for Questions 1 and 2.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+## Week 9 Farokh - Contingency Tables II
+
+
+### Higher-order contingency tables
+- Constructed three-way contingency tables involving training load, injury status, age group and previous injury history.
+- Categorised age into 24 and under, 25-29, and 30 and over.
+- Classified training load scores 1-3 as low and 4-5 as high.
+- Recognised that these exploratory categorisation decisions may discard useful information.
+
+### Marginal and conditional associations
+- The marginal odds ratio for high versus low training load was 2.095 (95% CI: 1.391 to 3.155).
+- Calculated age-specific odds ratios:
+  - Age 24 and under: 1.167 (95% CI: 0.559 to 2.438).
+  - Age 25-29: 2.722 (95% CI: 1.471 to 5.035).
+  - Age 30 and over: 2.891 (95% CI: 1.108 to 7.544).
+- The estimated association between training load and injury was stronger among older players, although the individual confidence intervals do not establish significant differences between age groups.
+
+### Mantel-Haenszel analysis
+- Calculated a common age-adjusted odds ratio of 2.075 (95% CI: 1.369 to 3.144).
+- Adjusting for previous injury history separately produced an odds ratio of 2.104 (95% CI: 1.386 to 3.195).
+- Recognised that common odds ratios summarise associations across strata under an assumption of approximate homogeneity.
+
+### Hierarchical log-linear modelling
+- Compared complete independence, joint independence, conditional independence, homogeneous association and saturated models.
+- The likelihood ratio test comparing conditional independence with homogeneous association gave p = 0.000619.
+- Found evidence of an association between training load and injury after accounting for age group.
+- The homogeneous association model had the lowest AIC among the conditional independence, homogeneous association and saturated models:
+  - Conditional independence: 97.922.
+  - Homogeneous association: 88.203.
+  - Saturated: 88.576.
+- The homogeneous association model had a residual deviance of 3.627 on two degrees of freedom (p = 0.163).
+- Found insufficient evidence to retain the three-way interaction in the grouped analysis.
+- Examined observed and fitted cell frequencies and Pearson residuals.
+- Produced a pairwise association graph, recognising that the graph alone does not distinguish homogeneous association from the saturated model.
+
+### Logistic regression equivalence
+- Compared log-linear interaction coefficients with corresponding logistic regression coefficients.
+- Investigated adjustment for age and previous injury history simultaneously.
+- The grouped age-training load interaction adjusted for injury history gave p = 0.115.
+- Examined marginal and conditional associations for evidence of Simpson's paradox.
+- No reversal of association was found in either stratification.
+- Recognised that changes in odds ratios do not necessarily establish confounding because odds ratios are non-collapsible.
+
+### Comparison with the original continuous model
+- Revisited the original logistic regression using numerical age, training load and previous injury counts.
+- The original age-training load interaction received substantially stronger statistical support (p = 0.000185).
+- The continuous-predictor interaction model had an AIC of 535.297 compared with 551.757 for the grouped interaction model adjusted for grouped injury history.
+- Retained the original numerical predictors for the primary Question 1 analysis.
+- Recognised that grouping predictors can reduce information and statistical power.
+
+### Limitations and relevance
+- Categorisation thresholds were exploratory rather than externally established.
+- The oldest age group has relatively few observations, contributing to wider confidence intervals.
+- Associations should not be interpreted causally.
+- Potential within-team dependence remains an important limitation.
+- Provides additional justification for retaining the original continuous-variable injury model in Question 1.
+- R code and analytical workflow were developed with AI assistance and executed in RStudio.
