@@ -49,3 +49,19 @@
 - Calculated coefficient confidence intervals and confidence and prediction intervals for playing time.
 - Generated a reproducible R script, five figures and a numerical results file.
 - Documented model selection, statistical findings and limitations relevant to Question 3.
+
+- ## Week 5 - Farokh (13 December 2026)
+
+- Completed the Week 5 residuals and diagnostics catch-up analysis using AI-assisted R code.
+- Revisited the Week 4 logistic regression models for player injury risk.
+- Compared additive, interaction and quadratic models using likelihood ratio tests and AIC.
+- Investigated nonlinear relationships involving age, training load and previous injuries.
+- Produced Pearson and deviance residual plots.
+- Implemented binned residual analysis using base R.
+- Investigated model calibration and calculated Brier scores.
+- Examined observation leverage, Cook's distance and potentially influential observations.
+- Conducted a sensitivity analysis to assess the stability of regression coefficients.
+- Investigated differences between observed and predicted injury rates across teams.
+- Calculated age-specific training load odds ratios with 95% confidence intervals.
+- Generated a reproducible R script, five diagnostic figures and a numerical results file.
+- Documented additional statistical evidence and limitations relevant to Question 1.
