@@ -439,3 +439,48 @@
 - Extends previous analyses through mixed-effects modelling and sensitivity analysis.
 - Produced reproducible code, diagnostic figures and numerical results.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+## Week 12 - Preliminary Results Review - Farokh (13 December 2026)
+
+### Verification of previous analyses
+
+- Reviewed the saved R scripts, numerical results and selected diagnostic figures with AI assistance.
+- Compared the principal numerical findings against the existing decision notes.
+
+### Question 1 - Injury risk
+
+- The logistic interaction model achieved an AIC of 535.297 compared with 547.270 for the additive model.
+- The team random-intercept model estimated zero between-team variance and achieved an AIC of 537.297.
+- The age-training load interaction remained statistically significant using team-clustered standard errors (p = 0.000771).
+- At age 30, a one-unit increase in training load was associated with an estimated odds ratio of 2.17 (cluster-adjusted 95% CI: 1.51 to 3.11).
+- At age 20, the corresponding odds ratio was 0.71 (95% CI: 0.47 to 1.07).
+- The interaction model remains a reasonable preliminary choice, subject to comparison with alternative models investigated by other group members.
+
+### Question 2 - Match performance
+
+- The Poisson model for goals scored had a Pearson dispersion estimate of 0.9904.
+- The simulation-based Pearson goodness-of-fit test gave p = 0.978 for goals scored.
+- Goals conceded exhibited evidence of underdispersion, with a dispersion estimate of 0.5750 and simulation-based Pearson p-value of 0.008.
+- Quasi-Poisson results provide an additional sensitivity analysis.
+- All 499 opponent-level ordinal regression bootstrap fits completed successfully.
+- The bootstrap confidence interval for the home venue odds ratio was 1.64 to 27.77.
+- The group should agree whether ordinal match outcomes or goal counts are the primary response for the final report.
+
+### Question 3 - Playing time
+
+- The ordinary linear model achieved an AIC of 9707.756, compared with 9707.969 for the random-intercept model and 9711.818 for the random-slope model.
+- The random-slope model was singular.
+- The estimated intraclass correlation from the random-intercept model was approximately 2%.
+- The training load coefficient remained similar between ordinary linear regression and the REML random-intercept model (143.54 and 140.65 minutes respectively).
+- Retain the ordinary linear model as a preliminary choice, using mixed-effects models to demonstrate robustness.
+- Acknowledge potential non-constant residual variance and the bounded playing-time response.
+
+### Proposed report strategy
+
+- Prioritise clear model justification, effect estimates, confidence intervals and diagnostic evidence.
+- Use supplementary analyses selectively because of the four-page report limit.
+- Discuss the final model choices with the group before submission.
+- Retain exploratory and discarded analyses in the shared workspace for transparency.
+- Interpret results as associations rather than causal relationships.
+
+These are preliminary recommendations for group discussion, not agreed collective decisions.
