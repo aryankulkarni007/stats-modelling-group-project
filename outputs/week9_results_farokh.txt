@@ -1,0 +1,290 @@
+MTH6134 - WEEK 9
+Author: Farokh
+Contingency Tables II
+
+MARGINAL TABLE
+      Injury
+Load    No Yes
+  Low  336  56
+  High 169  59
+
+AGE-STRATIFIED TABLES
+, , AgeGroup = Young
+
+      Injury
+Load    No Yes
+  Low  158  22
+  High  80  13
+
+, , AgeGroup = Middle
+
+      Injury
+Load    No Yes
+  Low  141  22
+  High  73  31
+
+, , AgeGroup = Older
+
+      Injury
+Load    No Yes
+  Low   37  12
+  High  16  15
+
+
+INJURY HISTORY TABLES
+, , History = None
+
+      Injury
+Load    No Yes
+  Low  173  17
+  High  90  15
+
+, , History = Any
+
+      Injury
+Load    No Yes
+  Low  163  39
+  High  79  44
+
+
+MARGINAL ODDS RATIO
+Odds_ratio   Lower_95   Upper_95 
+  2.094675   1.390510   3.155433 
+
+AGE-SPECIFIC ODDS RATIOS
+       Odds_ratio  Lower_95 Upper_95
+Young    1.167045 0.5587554 2.437551
+Middle   2.721669 1.4712232 5.034913
+Older    2.890625 1.1076264 7.543801
+
+HISTORY-SPECIFIC ODDS RATIOS
+     Odds_ratio  Lower_95 Upper_95
+None   1.696078 0.8095654 3.553366
+Any    2.327816 1.4007192 3.868531
+
+MANTEL-HAENSZEL TESTS
+
+	Mantel-Haenszel chi-squared test without continuity correction
+
+data:  tab_age[c("High", "Low"), c("Yes", "No"), ]
+Mantel-Haenszel X-squared = 11.964, df = 1, p-value =
+0.0005423
+alternative hypothesis: true common odds ratio is not equal to 1
+95 percent confidence interval:
+ 1.368834 3.144188
+sample estimates:
+common odds ratio 
+         2.074577 
+
+
+	Mantel-Haenszel chi-squared test without continuity correction
+
+data:  tab_history[c("High", "Low"), c("Yes", "No"), ]
+Mantel-Haenszel X-squared = 12.408, df = 1, p-value =
+0.0004275
+alternative hypothesis: true common odds ratio is not equal to 1
+95 percent confidence interval:
+ 1.386081 3.195031
+sample estimates:
+common odds ratio 
+         2.104417 
+
+
+LOG-LINEAR MODEL COMPARISONS
+                         Parameters      Deviance Residual_df
+Complete_independence             5  3.410768e+01           7
+Joint_independence                6  2.165155e+01           6
+Conditional_independence          9  1.534650e+01           3
+Homogeneous_association          10  3.627413e+00           2
+Saturated                        12 -7.549517e-15           0
+                               AIC        GOF_p Minimum_fitted
+Complete_independence    108.68340 0.0000164435       5.456816
+Joint_independence        98.22726 0.0014000684       7.225806
+Conditional_independence  97.92222 0.0015432495      10.462500
+Homogeneous_association   88.20313 0.1630486747      13.409367
+Saturated                 88.57571           NA      12.000000
+Analysis of Deviance Table
+
+Model 1: Freq ~ Load * AgeGroup + Injury * AgeGroup
+Model 2: Freq ~ (Load + Injury + AgeGroup)^2
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1         3    15.3465                          
+2         2     3.6274  1   11.719 0.0006186 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table
+
+Model 1: Freq ~ (Load + Injury + AgeGroup)^2
+Model 2: Freq ~ Load * Injury * AgeGroup
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1         2     3.6274                     
+2         0     0.0000  2   3.6274    0.163
+Single term deletions
+
+Model:
+Freq ~ (Load + Injury + AgeGroup)^2
+                Df Deviance     AIC    LRT  Pr(>Chi)    
+<none>               3.6274  88.203                     
+Load:Injury      1  15.3465  97.922 11.719 0.0006186 ***
+Load:AgeGroup    2   4.4344  85.010  0.807 0.6679724    
+Injury:AgeGroup  2  20.1075 100.683 16.480 0.0002639 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call:
+glm(formula = Freq ~ (Load + Injury + AgeGroup)^2, family = poisson, 
+    data = age_cells)
+
+Coefficients:
+                         Estimate Std. Error z value Pr(>|z|)    
+(Intercept)               5.08893    0.07731  65.828  < 2e-16 ***
+LoadHigh                 -0.76103    0.13230  -5.752 8.80e-09 ***
+InjuryYes                -2.21059    0.20762 -10.647  < 2e-16 ***
+AgeGroupMiddle           -0.16027    0.11230  -1.427 0.153529    
+AgeGroupOlder            -1.51684    0.17563  -8.636  < 2e-16 ***
+LoadHigh:InjuryYes        0.72850    0.21246   3.429 0.000606 ***
+LoadHigh:AgeGroupMiddle   0.16055    0.18125   0.886 0.375734    
+LoadHigh:AgeGroupOlder    0.04596    0.27017   0.170 0.864933    
+InjuryYes:AgeGroupMiddle  0.49302    0.23949   2.059 0.039528 *  
+InjuryYes:AgeGroupOlder   1.23446    0.30144   4.095 4.22e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 479.7114  on 11  degrees of freedom
+Residual deviance:   3.6274  on  2  degrees of freedom
+AIC: 88.203
+
+Number of Fisher Scoring iterations: 4
+
+
+OBSERVED AND FITTED COUNTS
+   Load Injury AgeGroup Freq    Fitted Pearson_residual
+1   Low     No    Young  158 162.21540       -0.3309732
+2  High     No    Young   80  75.78460        0.4842263
+3   Low    Yes    Young   22  17.78460        0.9995782
+4  High    Yes    Young   13  17.21540       -1.0159686
+5   Low     No   Middle  141 138.19397        0.2386977
+6  High     No   Middle   73  75.80603       -0.3222857
+7   Low    Yes   Middle   22  24.80603       -0.5633966
+8  High    Yes   Middle   31  28.19397        0.5284632
+9   Low     No    Older   37  35.59063        0.2362415
+10 High     No    Older   16  17.40937       -0.3377789
+11  Low    Yes    Older   12  13.40937       -0.3848752
+12 High    Yes    Older   15  13.59063        0.3822999
+   Deviance_residual
+1         -0.3324224
+2          0.4798382
+3          0.9635455
+4         -1.0623422
+5          0.2378967
+6         -0.3243053
+7         -0.5745528
+8          0.5200419
+9          0.2347075
+10        -0.3424974
+11        -0.3919308
+12         0.3759625
+
+LOGISTIC AND LOG-LINEAR EQUIVALENCE
+Loglinear  Logistic 
+0.7285014 0.7285014 
+
+HISTORY LOG-LINEAR MODELS
+                         Parameters     Deviance Residual_df      AIC
+Conditional_independence          6 1.260720e+01           2 71.45045
+Homogeneous_association           7 4.792637e-01           1 61.32252
+Saturated                         8 1.776357e-15           0 62.84325
+                               GOF_p Minimum_fitted
+Conditional_independence 0.001829704       11.38983
+Homogeneous_association  0.488756010       15.48561
+Saturated                         NA       15.00000
+Analysis of Deviance Table
+
+Model 1: Freq ~ Load * History + Injury * History
+Model 2: Freq ~ (Load + Injury + History)^2
+Model 3: Freq ~ Load * Injury * History
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1         2    12.6072                          
+2         1     0.4793  1  12.1279 0.0004967 ***
+3         0     0.0000  1   0.4793 0.4887560    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+ADJUSTED LOGISTIC ODDS RATIOS
+                Odds_ratio Lower_95 Upper_95
+Marginal          2.094675 1.390511 3.155432
+Age_adjusted      2.071973 1.366270 3.142185
+Age_and_history   2.098357 1.370957 3.211697
+
+AGE INTERACTION ADJUSTED FOR HISTORY
+Analysis of Deviance Table
+
+Model 1: injured ~ Load + AgeGroup + History
+Model 2: injured ~ Load * AgeGroup + History
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1       615     542.09                     
+2       613     537.76  2    4.333   0.1146
+
+SIMPSON REVERSAL CHECKS
+    Reversal_by_age Reversal_by_history 
+              FALSE               FALSE 
+
+CONTINUOUS VARIABLE MODELS
+Analysis of Deviance Table
+
+Model 1: injured ~ age_c + load_c + prev_injuries
+Model 2: injured ~ age_c * load_c + prev_injuries
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1       616     539.27                          
+2       615     525.30  1   13.973 0.0001855 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+                  df      AIC
+logistic_both      5 552.0895
+logistic_both_int  7 551.7565
+continuous_add     4 547.2698
+continuous_int     5 535.2969
+
+OBSERVED INJURY RISKS
+  AgeGroup Load      Risk
+1    Young  Low 0.1222222
+2   Middle  Low 0.1349693
+3    Older  Low 0.2448980
+4    Young High 0.1397849
+5   Middle High 0.2980769
+6    Older High 0.4838710
+
+LIMITATIONS
+Categorisation loses information.
+Grouping thresholds are exploratory.
+Associations do not establish causality.
+Odds ratios are non-collapsible.
+Players may be dependent within teams.
+Mixed models will address clustering in Week 11.
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2    stats4_4.6.2  
