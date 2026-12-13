@@ -50,6 +50,20 @@
 - Generated a reproducible R script, five figures and a numerical results file.
 - Documented model selection, statistical findings and limitations relevant to Question 3.
 
+## Week 3 - Farokh (13 December 2026)
+
+- Completed the introduction to generalised linear models catch-up analysis using AI-assisted R code.
+- Investigated suitable response distributions and link functions for both datasets.
+- Compared normal linear regression with Gaussian GLMs.
+- Compared linear probability models with binomial logistic regression.
+- Fitted Poisson regression models for goals scored and conceded.
+- Investigated preliminary Pearson dispersion estimates.
+- Implemented the Poisson IWLS algorithm manually.
+- Compared coefficient estimates and standard errors against R's glm() implementation.
+- Examined convergence and the score equations.
+- Generated a reproducible R script, three figures and a numerical results file.
+- Documented findings relevant to all three group research questions.
+
 - ## Week 5 - Farokh (13 December 2026)
 
 - Completed the Week 5 residuals and diagnostics catch-up analysis using AI-assisted R code.
