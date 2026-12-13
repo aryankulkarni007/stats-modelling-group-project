@@ -1,0 +1,450 @@
+MTH6134 - WEEK 6
+Author: Farokh
+Poisson Regression
+
+EXPLORATORY ANALYSIS
+        Response     Mean  Variance Zeros
+1   Goals scored 1.304348 1.9942029    14
+2 Goals conceded 0.826087 0.6357488    17
+  home_away goals_scored goals_conceded
+1      Away    0.8695652      1.0869565
+2      Home    1.7391304      0.5652174
+
+GOALS SCORED - MODEL SELECTION
+             df      AIC
+scored_null   1 144.4917
+scored_venue  2 139.6957
+scored_rank   2 138.2286
+scored_add    3 133.4326
+scored_int    4 135.0716
+scored_quad   4 131.9838
+Analysis of Deviance Table
+
+Model 1: goals_scored ~ 1
+Model 2: goals_scored ~ home_away + rank5
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)    
+1        45     64.844                         
+2        43     49.785  2   15.059 0.000537 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Single term deletions
+
+Model:
+goals_scored ~ home_away + rank5
+          Df Deviance    AIC    LRT Pr(>Chi)   
+<none>         49.785 133.43                   
+home_away  1   56.580 138.23 6.7960 0.009136 **
+rank5      1   58.048 139.70 8.2631 0.004046 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table
+
+Model 1: goals_scored ~ home_away + rank5
+Model 2: goals_scored ~ home_away * rank5
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1        43     49.785                     
+2        42     49.423  1  0.36103   0.5479
+Analysis of Deviance Table
+
+Model 1: goals_scored ~ home_away + rank5
+Model 2: goals_scored ~ home_away + rank5 + I(rank5^2)
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)  
+1        43     49.785                       
+2        42     46.336  1   3.4488   0.0633 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call:
+glm(formula = goals_scored ~ home_away + rank5, family = poisson, 
+    data = matches)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)   
+(Intercept)   -0.21945    0.22980  -0.955  0.33960   
+home_awayHome  0.69315    0.27386   2.531  0.01137 * 
+rank5          0.27174    0.09697   2.802  0.00507 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 64.844  on 45  degrees of freedom
+Residual deviance: 49.785  on 43  degrees of freedom
+AIC: 133.43
+
+Number of Fisher Scoring iterations: 5
+
+
+GOALS CONCEDED - MODEL SELECTION
+               df      AIC
+conceded_null   1 106.6187
+conceded_venue  2 104.7636
+conceded_rank   2 103.7046
+conceded_add    3 101.8495
+conceded_int    4 103.7166
+conceded_quad   4 102.8910
+Analysis of Deviance Table
+
+Model 1: goals_conceded ~ 1
+Model 2: goals_conceded ~ home_away + rank5
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)  
+1        45     41.566                       
+2        43     32.797  2   8.7692  0.01247 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Single term deletions
+
+Model:
+goals_conceded ~ home_away + rank5
+          Df Deviance    AIC    LRT Pr(>Chi)  
+<none>         32.797 101.85                  
+home_away  1   36.652 103.70 3.8551  0.04959 *
+rank5      1   37.711 104.76 4.9141  0.02664 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table
+
+Model 1: goals_conceded ~ home_away + rank5
+Model 2: goals_conceded ~ home_away * rank5
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1        43     32.797                     
+2        42     32.664  1  0.13287   0.7155
+Analysis of Deviance Table
+
+Model 1: goals_conceded ~ home_away + rank5
+Model 2: goals_conceded ~ home_away + rank5 + I(rank5^2)
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1        43     32.797                     
+2        42     31.839  1  0.95849   0.3276
+
+Call:
+glm(formula = goals_conceded ~ home_away + rank5, family = poisson, 
+    data = matches)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)  
+(Intercept)    0.02529    0.20778   0.122   0.9031  
+home_awayHome -0.65393    0.34194  -1.912   0.0558 .
+rank5         -0.25913    0.11889  -2.180   0.0293 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 41.566  on 45  degrees of freedom
+Residual deviance: 32.797  on 43  degrees of freedom
+AIC: 101.85
+
+Number of Fisher Scoring iterations: 5
+
+
+LINK FUNCTION COMPARISON
+  Response        Link      AIC Deviance
+1   Scored         Log 133.4326 49.78450
+2   Scored Square root 134.8543 51.20619
+3 Conceded         Log 101.8495 32.79725
+4 Conceded Square root 102.4558 33.40361
+
+GOODNESS OF FIT
+               Deviance Residual_df  Pearson Dispersion
+Goals_scored   49.78450          43 42.58754  0.9904079
+Goals_conceded 32.79725          43 24.72388  0.5749739
+               Approx_deviance_p Approx_Pearson_p
+Goals_scored           0.2214280        0.4890684
+Goals_conceded         0.8703784        0.9885425
+
+QUASI-POISSON SENSITIVITY
+
+Call:
+glm(formula = goals_scored ~ home_away + rank5, family = quasipoisson, 
+    data = matches)
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)   
+(Intercept)   -0.21945    0.22870  -0.960  0.34264   
+home_awayHome  0.69315    0.27254   2.543  0.01466 * 
+rank5          0.27174    0.09651   2.816  0.00732 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasipoisson family taken to be 0.99041)
+
+    Null deviance: 64.844  on 45  degrees of freedom
+Residual deviance: 49.785  on 43  degrees of freedom
+AIC: NA
+
+Number of Fisher Scoring iterations: 5
+
+
+Call:
+glm(formula = goals_conceded ~ home_away + rank5, family = quasipoisson, 
+    data = matches)
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)   
+(Intercept)    0.02529    0.15755   0.161  0.87320   
+home_awayHome -0.65393    0.25928  -2.522  0.01545 * 
+rank5         -0.25913    0.09015  -2.874  0.00627 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasipoisson family taken to be 0.5749758)
+
+    Null deviance: 41.566  on 45  degrees of freedom
+Residual deviance: 32.797  on 43  degrees of freedom
+AIC: NA
+
+Number of Fisher Scoring iterations: 5
+
+                 Poisson      Quasi
+(Intercept)   0.22980436 0.22869979
+home_awayHome 0.27386094 0.27254462
+rank5         0.09697242 0.09650631
+                Poisson      Quasi
+(Intercept)   0.2077774 0.15755169
+home_awayHome 0.3419396 0.25928310
+rank5         0.1188894 0.09015049
+
+ADJUSTED RATE RATIOS
+Goals scored:
+              Rate_ratio Lower_95 Upper_95
+(Intercept)     0.802957 0.511779 1.259802
+home_awayHome   2.000000 1.169282 3.420904
+rank5           1.312245 1.085105 1.586931
+Goals conceded:
+              Rate_ratio  Lower_95  Upper_95
+(Intercept)    1.0256176 0.6825352 1.5411535
+home_awayHome  0.5200000 0.2660381 1.0163958
+rank5          0.7717221 0.6113108 0.9742262
+
+QUASI-POISSON RATE RATIOS
+              Rate_ratio  Lower_95 Upper_95
+(Intercept)     0.802957 0.5062771 1.273492
+home_awayHome   2.000000 1.1543167 3.465253
+rank5           1.312245 1.0801675 1.594186
+              Rate_ratio  Lower_95  Upper_95
+(Intercept)    1.0256176 0.7464413 1.4092085
+home_awayHome  0.5200000 0.3082572 0.8771895
+rank5          0.7717221 0.6434335 0.9255890
+
+EXPOSURE OFFSETS
+  home_away goals_scored goals_conceded matches_played scoring_rate
+1      Away           20             25             23    0.8695652
+2      Home           40             13             23    1.7391304
+  conceding_rate
+1      1.0869565
+2      0.5652174
+              Rate_ratio  Lower_95 Upper_95
+(Intercept)    0.8695652 0.5610063 1.347835
+home_awayHome  2.0000000 1.1692809 3.420906
+              Rate_ratio  Lower_95 Upper_95
+(Intercept)     1.086957 0.7344663 1.608616
+home_awayHome   0.520000 0.2660378 1.016397
+
+INFLUENTIAL MATCHES
+  home_away goals_scored goals_conceded opponent_rank rank5
+8      Home            8              0            24   2.3
+  home_away goals_scored goals_conceded opponent_rank rank5
+6      Home            0              2             2  -2.1
+
+SENSITIVITY ANALYSIS
+              Original Sensitivity
+(Intercept)   0.802957   0.8416927
+home_awayHome 2.000000   1.7055243
+rank5         1.312245   1.1824150
+               Original Sensitivity
+(Intercept)   1.0256176   1.0387155
+home_awayHome 0.5200000   0.4718264
+rank5         0.7717221   0.7939378
+
+SIMULATION GOODNESS OF FIT
+Goals scored:
+         Statistic Observed Simulation_mean Lower_tail_p Upper_tail_p
+Deviance  Deviance 49.78450        48.37913        0.582        0.419
+Pearson    Pearson 42.58754        42.90030        0.512        0.489
+Zeros        Zeros 14.00000        15.09309        0.425        0.693
+         Two_sided_p
+Deviance       0.838
+Pearson        0.978
+Zeros          0.850
+Goals conceded:
+         Statistic Observed Simulation_mean Lower_tail_p Upper_tail_p
+Deviance  Deviance 32.79725        46.24870        0.025        0.976
+Pearson    Pearson 24.72388        43.43025        0.004        0.997
+Zeros        Zeros 17.00000        21.69369        0.097        0.945
+         Two_sided_p
+Deviance       0.050
+Pearson        0.008
+Zeros          0.194
+
+EXPECTED GOALS SCORED
+   opponent_rank home_away rank5 Expected_goals  Lower_95  Upper_95
+1              1      Away  -2.3      0.4297914 0.2142215 0.8622880
+2              2      Away  -2.1      0.4537961 0.2328671 0.8843281
+3              3      Away  -1.9      0.4791415 0.2528986 0.9077808
+4              4      Away  -1.7      0.5059024 0.2743609 0.9328487
+5              5      Away  -1.5      0.5341580 0.2972838 0.9597725
+6              6      Away  -1.3      0.5639918 0.3216773 0.9888380
+7              7      Away  -1.1      0.5954918 0.3475264 1.0203841
+8              8      Away  -0.9      0.6287511 0.3747857 1.0548108
+9             10      Away  -0.5      0.7009464 0.4331683 1.1342609
+10            11      Away  -0.3      0.7400955 0.4640077 1.1804577
+11            12      Away  -0.1      0.7814313 0.4956898 1.2318890
+12            13      Away   0.1      0.8250757 0.5279807 1.2893461
+13            14      Away   0.3      0.8711578 0.5606260 1.3536935
+14            15      Away   0.5      0.9198136 0.5933668 1.4258584
+15            16      Away   0.7      0.9711869 0.6259575 1.5068180
+16            17      Away   0.9      1.0254295 0.6581829 1.5975890
+17            18      Away   1.1      1.0827017 0.6898707 1.6992215
+18            19      Away   1.3      1.1431727 0.7208982 1.8127994
+19            20      Away   1.5      1.2070210 0.7511928 1.9394487
+20            21      Away   1.7      1.2744355 0.7807271 2.0803501
+21            22      Away   1.9      1.3456151 0.8095110 2.2367576
+22            23      Away   2.1      1.4207703 0.8375821 2.4100181
+23            24      Away   2.3      1.5001230 0.8649969 2.6015919
+24             1      Home  -2.3      0.8595828 0.4607822 1.6035400
+25             2      Home  -2.1      0.9075922 0.5026814 1.6386591
+26             3      Home  -1.9      0.9582829 0.5480208 1.6756774
+27             4      Home  -1.7      1.0118048 0.5969733 1.7148991
+28             5      Home  -1.5      1.0683160 0.6496826 1.7567027
+29             6      Home  -1.3      1.1279835 0.7062463 1.8015625
+30             7      Home  -1.1      1.1909836 0.7666943 1.8500749
+31             8      Home  -0.9      1.2575022 0.8309614 1.9029907
+32            10      Home  -0.5      1.4018927 0.9700221 2.0260397
+33            11      Home  -0.3      1.4801911 1.0439149 2.0987972
+34            12      Home  -0.1      1.5628626 1.1197804 2.1812664
+35            13      Home   0.1      1.6501514 1.1966739 2.2754735
+36            14      Home   0.3      1.7423155 1.2735212 2.3836771
+37            15      Home   0.5      1.8396271 1.3492284 2.5082691
+38            16      Home   0.7      1.9423738 1.4228194 2.6516479
+39            17      Home   0.9      2.0508591 1.4935601 2.8161057
+40            18      Home   1.1      2.1654035 1.5610275 3.0037729
+41            19      Home   1.3      2.2863454 1.6251060 3.2166364
+42            20      Home   1.5      2.4140421 1.6859260 3.4566163
+43            21      Home   1.7      2.5488709 1.7437795 3.7256677
+44            22      Home   1.9      2.6912302 1.7990404 4.0258796
+45            23      Home   2.1      2.8415405 1.8521047 4.3595551
+46            24      Home   2.3      3.0002460 1.9033536 4.7292715
+
+EXPECTED GOALS CONCEDED
+   opponent_rank home_away rank5 Expected_goals  Lower_95  Upper_95
+1              1      Away  -2.3      1.8613384 1.0436207 3.3197702
+2              2      Away  -2.1      1.7673295 1.0245298 3.0486702
+3              3      Away  -1.9      1.6780686 1.0037140 2.8054946
+4              4      Away  -1.7      1.5933159 0.9809010 2.5880854
+5              5      Away  -1.5      1.5128438 0.9558032 2.3945266
+6              6      Away  -1.3      1.4364359 0.9281399 2.2231004
+7              7      Away  -1.1      1.3638872 0.8976738 2.0722318
+8              8      Away  -0.9      1.2950026 0.8642622 1.9404201
+9             10      Away  -0.5      1.1674949 0.7888434 1.7279024
+10            11      Away  -0.3      1.1085293 0.7474788 1.6439761
+11            12      Away  -0.1      1.0525418 0.7044438 1.5726511
+12            13      Away   0.1      0.9993821 0.6604820 1.5121753
+13            14      Away   0.3      0.9489072 0.6163656 1.4608615
+14            15      Away   0.5      0.9009816 0.5728119 1.4171630
+15            16      Away   0.7      0.8554765 0.5304258 1.3797219
+16            17      Away   0.9      0.8122698 0.4896749 1.3473881
+17            18      Away   1.1      0.7712452 0.4508899 1.3192115
+18            19      Away   1.3      0.7322926 0.4142797 1.2944213
+19            20      Away   1.5      0.6953074 0.3799535 1.2723987
+20            21      Away   1.7      0.6601901 0.3479434 1.2526492
+21            22      Away   1.9      0.6268465 0.3182244 1.2347781
+22            23      Away   2.1      0.5951869 0.2907314 1.2184700
+23            24      Away   2.3      0.5651264 0.2653721 1.2034718
+24             1      Home  -2.3      0.9678960 0.4852906 1.9304365
+25             2      Home  -2.1      0.9190113 0.4737282 1.7828406
+26             3      Home  -1.9      0.8725957 0.4614216 1.6501681
+27             4      Home  -1.7      0.8285243 0.4483204 1.5311650
+28             5      Home  -1.5      0.7866788 0.4343857 1.4246866
+29             6      Home  -1.3      0.7469467 0.4195968 1.3296797
+30             7      Home  -1.1      0.7092213 0.4039583 1.2451653
+31             8      Home  -0.9      0.6734013 0.3875070 1.1702224
+32            10      Home  -0.5      0.6070974 0.3524996 1.0455818
+33            11      Home  -0.3      0.5764352 0.3342046 0.9942339
+34            12      Home  -0.1      0.5473217 0.3156083 0.9491547
+35            13      Home   0.1      0.5196787 0.2969043 0.9096060
+36            14      Home   0.3      0.4934317 0.2782899 0.8748965
+37            15      Home   0.5      0.4685104 0.2599537 0.8443890
+38            16      Home   0.7      0.4448478 0.2420646 0.8175074
+39            17      Home   0.9      0.4223803 0.2247654 0.7937392
+40            18      Home   1.1      0.4010475 0.2081694 0.7726355
+41            19      Home   1.3      0.3807922 0.1923602 0.7538082
+42            20      Home   1.5      0.3615598 0.1773933 0.7369249
+43            21      Home   1.7      0.3432989 0.1633000 0.7217031
+44            22      Home   1.9      0.3259602 0.1500910 0.7079039
+45            23      Home   2.1      0.3094972 0.1377606 0.6953261
+46            24      Home   2.3      0.2938657 0.1262899 0.6838000
+
+QUADRATIC MODEL PREDICTIONS
+   opponent_rank home_away rank5 Expected_goals  Lower_95  Upper_95
+1              1      Away  -2.3      0.7458714 0.3223445 1.7258680
+2              2      Away  -2.1      0.6907567 0.3293613 1.4486970
+3              3      Away  -1.9      0.6468324 0.3337098 1.2537606
+4              4      Away  -1.7      0.6124405 0.3350893 1.1193536
+5              5      Away  -1.5      0.5863293 0.3336575 1.0303441
+6              6      Away  -1.3      0.5675770 0.3301624 0.9757127
+7              7      Away  -1.1      0.5555375 0.3258405 0.9471565
+8              8      Away  -0.9      0.5498036 0.3221221 0.9384142
+9             10      Away  -0.5      0.5566887 0.3216297 0.9635375
+10            11      Away  -0.3      0.5695384 0.3269012 0.9922695
+11            12      Away  -0.1      0.5891681 0.3369938 1.0300457
+12            13      Away   0.1      0.6162556 0.3527611 1.0765668
+13            14      Away   0.3      0.6517605 0.3751694 1.1322663
+14            15      Away   0.5      0.6969805 0.4053582 1.1984015
+15            16      Away   0.7      0.7536311 0.4446509 1.2773161
+16            17      Away   0.9      0.8239530 0.4944787 1.3729581
+17            18      Away   1.1      0.9108599 0.5561535 1.4917929
+18            19      Away   1.3      1.0181371 0.6304175 1.6443119
+19            20      Away   1.5      1.1507113 0.7167861 1.8473245
+20            21      Away   1.7      1.3150190 0.8129869 2.1270639
+21            22      Away   1.9      1.5195087 0.9151349 2.5230233
+22            23      Away   2.1      1.7753330 1.0189758 3.0931129
+23            24      Away   2.3      2.0973068 1.1213996 3.9225052
+24             1      Home  -2.3      1.4917427 0.6841009 3.2528772
+25             2      Home  -2.1      1.3815134 0.7050410 2.7070470
+26             3      Home  -1.9      1.2936648 0.7208711 2.3215919
+27             4      Home  -1.7      1.2248811 0.7301600 2.0548012
+28             5      Home  -1.5      1.1726586 0.7322187 1.8780294
+29             6      Home  -1.3      1.1351539 0.7278644 1.7703495
+30             7      Home  -1.1      1.1110751 0.7196660 1.7153621
+31             8      Home  -0.9      1.0996072 0.7112748 1.6999561
+32            10      Home  -0.5      1.1133774 0.7080134 1.7508272
+33            11      Home  -0.3      1.1390769 0.7186334 1.8055050
+34            12      Home  -0.1      1.1783361 0.7402958 1.8755692
+35            13      Home   0.1      1.2325111 0.7750546 1.9599698
+36            14      Home   0.3      1.3035209 0.8252317 2.0590179
+37            15      Home   0.5      1.3939611 0.8936005 2.1744925
+38            16      Home   0.7      1.5072622 0.9834248 2.3101302
+39            17      Home   0.9      1.6479061 1.0982239 2.4727146
+40            18      Home   1.1      1.8217199 1.2410022 2.6741801
+41            19      Home   1.3      2.0362741 1.4125889 2.9353285
+42            20      Home   1.5      2.3014227 1.6091669 3.2914834
+43            21      Home   1.7      2.6300380 1.8208058 3.7989224
+44            22      Home   1.9      3.0390173 2.0343665 4.5398046
+45            23      Home   2.1      3.5506659 2.2400251 5.6281641
+46            24      Home   2.3      4.1946135 2.4346533 7.2268123
+
+SESSION INFORMATION
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22631)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2    stats4_4.6.2  
