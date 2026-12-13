@@ -149,3 +149,57 @@
 - Calculated age-specific training load odds ratios and corresponding 95% confidence intervals.
 - Produced reproducible R code, diagnostic figures and numerical results.
 - R code and analytical workflow were developed with AI assistance and executed in RStudio.
+
+## Week 6 - Poisson Regression
+
+
+### Exploratory analysis
+- Investigated goals scored and goals conceded across Ashford United's 46 league matches.
+- Selected Poisson regression because both response variables are non-negative counts.
+- Ashford scored an average of 1.739 goals at home compared with 0.870 away.
+- Ashford conceded an average of 0.565 goals at home compared with 1.087 away.
+- Centred opponent rank at 12.5 and expressed it in five-position units to improve interpretation.
+
+### Model selection
+- Fitted intercept-only, venue-only, rank-only, additive, interaction and quadratic Poisson models for both response variables.
+- Compared candidate models using likelihood ratio tests and AIC.
+- Found insufficient evidence to retain the venue and opponent rank interaction for goals scored (p = 0.548) or goals conceded (p = 0.715).
+- The quadratic goals-scored model had a slightly lower AIC (131.98) than the additive model (133.43), although the likelihood ratio test gave p = 0.0633.
+- Retained the additive model as the primary analysis for parsimony, while acknowledging uncertainty regarding the functional form of opponent rank.
+- Compared log and square-root link functions.
+- Retained the log link because of its convenient multiplicative interpretation and competitive model fit.
+
+### Rate ratios and interpretation
+- After adjusting for opponent rank, the expected number of goals scored at home was twice that away (rate ratio = 2.000, 95% CI: 1.169 to 3.421).
+- A five-position increase in opponent rank was associated with a 31.2% increase in expected goals scored (95% CI for rate ratio: 1.085 to 1.587).
+- The expected number of goals conceded at home was approximately 48% lower than away (rate ratio = 0.520, 95% CI: 0.266 to 1.016). However, the confidence interval includes one.
+- A five-position increase in opponent rank was associated with a 22.8% reduction in expected goals conceded (rate ratio = 0.772, 95% CI: 0.611 to 0.974).
+- These results represent statistical associations rather than causal effects.
+
+### Dispersion and goodness of fit
+- Calculated residual deviance, Pearson statistics and dispersion estimates.
+- Goals scored had a Pearson dispersion estimate of 0.9904, close to the Poisson assumption.
+- Goals conceded had a dispersion estimate of 0.5750, suggesting possible underdispersion.
+- Fitted quasi-Poisson models to investigate the sensitivity of standard errors and statistical inference to dispersion.
+- Implemented simulation-based goodness-of-fit checks using 999 simulated datasets per response.
+- Recognised the limitations of asymptotic chi-squared goodness-of-fit tests when expected counts are small.
+- Negative binomial regression was not prioritised because it addresses overdispersion rather than underdispersion.
+
+### Exposure offsets
+- Aggregated goal counts by venue and fitted Poisson models with the logarithm of matches played as an exposure offset.
+- Recognised that individual match-level observations have equal exposure when the unit of analysis is one match.
+
+### Influence and sensitivity analysis
+- Examined standardised deviance residuals, Pearson residuals, leverage and Cook's distance.
+- Identified the eight-goal home match against the lowest-ranked opponent as particularly influential.
+- Temporarily excluded this observation to assess the stability of the scoring model.
+- The home scoring rate ratio decreased from 2.000 to approximately 1.706.
+- The five-position opponent rank rate ratio decreased from 1.312 to approximately 1.182.
+- Both associations remained positive, but their statistical evidence weakened, indicating sensitivity to this observation.
+- Retained all matches in the primary analysis because there was no evidence that the influential observation was erroneous.
+
+### Relevance to the group project
+- Provides additional model selection, diagnostic and uncertainty evidence for Question 2.
+- Generated expected goal-count curves with 95% confidence intervals.
+- Identified influential observations, possible underdispersion and the limited sample size as important limitations.
+- Developed the R code and analytical workflow with AI assistance and executed the analysis in RStudio.
