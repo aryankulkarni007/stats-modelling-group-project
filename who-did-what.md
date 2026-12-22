@@ -7,7 +7,7 @@
 - **I kept the group moving.** I  contacted the members who were attending few labs and asked them to take on specific weeks.
 - **I co-planned the report** in week 11, including choosing our three research questions.
 - **I prepared the group report draft we are submitting and its R code.** The first version was ready on 9-10 December, in time for us to review it in the week 12 lab.
-- **I revised the report** on 17 December after checking it for mistakes. Decided to keep the simpler injury model and report the larger one as a sensitivity check.
+- **I revised the final report**  after checking it for mistakes. Decided to keep the simpler injury model and report the larger one as a sensitivity check.
 
 My weekly work fed into all 3 questions in the report:
 
@@ -17,7 +17,7 @@ My weekly work fed into all 3 questions in the report:
 
 ## Weekly Work
 
-I brought my laptop to the lab every week and discussed my code with the others there. I committed it to GitHub once it was final, which is why most of it was uploaded together. The upload dates are later than when I did the work.
+I brought my laptop to the lab every week and discussed my code with the others there. I committed it to GitHub once it was final, which is why most of it was uploaded together. The upload dates are later than when I did the work. 
 
 - **Week 2:** Explored both datasets (summaries and plots) and fitted a linear model of minutes played on age. 
 - **Week 3:** Classified the response and explanatory variables, chose a suitable GLM for each response, and compared injury rates by training load. 
