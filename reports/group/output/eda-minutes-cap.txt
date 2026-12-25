@@ -1,0 +1,4 @@
+ correlation_minutes_load                   at_3960              next_highest 
+                     0.21                     16.00                   3929.00 
+        from_3800_to_3959 season_minutes_46_matches 
+                     7.00                   4140.00 

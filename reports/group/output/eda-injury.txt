@@ -1,0 +1,4 @@
+           players              clubs            injured               rate 
+           620.000             24.000            115.000              0.185 
+no_previous_injury 
+             0.476 

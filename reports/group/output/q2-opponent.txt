@@ -1,2 +1,4 @@
-    opponent_sd without_match_8 
-          0.337           0.000 
+                opponent_sd opponent_sd_without_big_win 
+                      0.337                       0.000 
+      home_rate_ratio_mixed 
+                      2.000 

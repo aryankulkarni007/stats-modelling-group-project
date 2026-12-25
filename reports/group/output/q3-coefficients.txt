@@ -1,0 +1,6 @@
+            linear tobit 2.5 % 97.5 %
+(Intercept)   2697  2700  2618   2782
+positionMID   -322  -324  -442   -207
+positionFWD   -622  -625  -757   -493
+positionGK     578   641   463    818
+load_c         144   146    97    194

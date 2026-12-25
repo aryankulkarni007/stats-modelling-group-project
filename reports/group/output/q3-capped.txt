@@ -1,0 +1,3 @@
+         DEF MID FWD   GK  all
+observed 3.0 1.0 0.0 12.0 16.0
+expected 5.2 1.4 0.2 11.7 18.6

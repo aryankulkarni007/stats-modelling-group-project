@@ -1,0 +1,5 @@
+                        ratio lower upper     p
+scored, home rate ratio  1.71  0.98  3.03 0.058
+scored, rank rate ratio  1.03  0.99  1.08 0.102
+result, home odds ratio  5.09  1.54 18.57 0.007
+result, rank odds ratio  1.12  1.03  1.24 0.012

@@ -1,0 +1,10 @@
+$match
+  home_away goals_scored goals_conceded opponent_rank
+8      Home            8              0            24
+
+$cook
+                        guide                    this_match 
+                         0.20                          0.64 
+                 next_largest largest_standardised_residual 
+                         0.08                          3.15 
+

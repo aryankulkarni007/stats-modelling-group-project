@@ -1,0 +1,7 @@
+                              chisq df      p
+scored: drop venue           6.7960  1 0.0091
+scored: drop opponent rank   8.2631  1 0.0040
+scored: add venue x rank     0.3610  1 0.5479
+conceded: drop venue         3.8551  1 0.0496
+conceded: drop opponent rank 4.9141  1 0.0266
+conceded: add venue x rank   0.1329  1 0.7155

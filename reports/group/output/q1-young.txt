@@ -1,2 +1,2 @@
-young_players young_injured 
-           37             5 
+young_high_load_players                 injured 
+                     37                       5 

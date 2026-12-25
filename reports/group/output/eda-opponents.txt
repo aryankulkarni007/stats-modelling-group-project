@@ -1,0 +1,11 @@
+$matches_per_opponent
+
+ 2 
+23 
+
+$once_at_each_venue
+[1] TRUE
+
+$ashford_rank
+[1] 9
+

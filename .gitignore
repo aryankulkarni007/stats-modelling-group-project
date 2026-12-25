@@ -10,7 +10,8 @@ renv/staging/
 
 # latexmk output (PDF, aux, minted cache) for each code/<week>/ document
 code/*/build/
-reports/*/build/
+reports/*/build/*
+!reports/*/build/report.pdf
 
 # R build and report output
 *_cache/

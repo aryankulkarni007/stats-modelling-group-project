@@ -1,0 +1,6 @@
+  home_away goals_scored.total goals_scored.mean goals_conceded.total
+1      Away              20.00              0.87                25.00
+2      Home              40.00              1.74                13.00
+  goals_conceded.mean
+1                1.09
+2                0.57

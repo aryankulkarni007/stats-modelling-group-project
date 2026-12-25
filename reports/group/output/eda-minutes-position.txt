@@ -1,0 +1,4 @@
+              DEF  MID  FWD   GK
+mean_minutes 2711 2407 2108 3335
+players       216  206  136   62
+at_3960         3    1    0   12

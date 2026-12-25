@@ -1,7 +1,13 @@
-  home_away opponent_rank Loss Draw  Win
-1      Home             1 0.35 0.32 0.33
-2      Home            12 0.13 0.23 0.64
-3      Home            24 0.04 0.08 0.88
-4      Away             1 0.74 0.17 0.09
-5      Away            12 0.44 0.30 0.26
-6      Away            24 0.16 0.25 0.59
+   rank venue result estimate lower upper
+1     1  Home    Win     0.33  0.12  0.65
+2    12  Home    Win     0.64  0.42  0.82
+3    24  Home    Win     0.88  0.64  0.97
+4     1  Away    Win     0.09  0.02  0.29
+5    12  Away    Win     0.26  0.12  0.46
+6    24  Away    Win     0.59  0.28  0.83
+7     1  Home   Loss     0.35  0.13  0.68
+8    12  Home   Loss     0.13  0.05  0.30
+9    24  Home   Loss     0.04  0.01  0.16
+10    1  Away   Loss     0.74  0.43  0.92
+11   12  Away   Loss     0.44  0.25  0.65
+12   24  Away   Loss     0.16  0.05  0.42

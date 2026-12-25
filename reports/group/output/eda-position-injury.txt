@@ -1,0 +1,2 @@
+            chisq                df                 p smallest_expected 
+        4.3790186         3.0000000         0.2233388        11.5000000 

@@ -1,2 +1,10 @@
-       shapiro_p max_abs_rstudent         club_icc 
-           0.513            2.876            0.020 
+                   flagged                 goalkeeper 
+                     4.000                    640.572 
+goalkeeper_without_flagged                       load 
+                   673.488                    145.665 
+      load_without_flagged       goalkeeper_with_club 
+                   131.773                    646.312 
+            load_with_club                    club_sd 
+                   137.031                     85.551 
+            within_club_sd     club_share_of_variance 
+                   598.632                      0.020 

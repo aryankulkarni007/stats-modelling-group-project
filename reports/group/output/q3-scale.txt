@@ -1,2 +1,2 @@
-    sigma_lm  sigma_tobit r_squared_lm 
-     604.419      614.710        0.280 
+    sigma_linear      sigma_tobit r_squared_linear  load_in_matches 
+         604.419          614.710            0.280            1.618 

@@ -1,0 +1,14 @@
+      age        minutes_played training_load   prev_injuries   
+ Min.   :17.00   Min.   : 105   Min.   :1.000   Min.   :0.0000  
+ 1st Qu.:22.00   1st Qu.:2025   1st Qu.:3.000   1st Qu.:0.0000  
+ Median :25.00   Median :2544   Median :3.000   Median :1.0000  
+ Mean   :25.06   Mean   :2540   Mean   :3.202   Mean   :0.9032  
+ 3rd Qu.:28.00   3rd Qu.:3058   3rd Qu.:4.000   3rd Qu.:1.0000  
+ Max.   :36.00   Max.   :3960   Max.   :5.000   Max.   :4.0000  
+      bmi       
+ Min.   :19.00  
+ 1st Qu.:22.57  
+ Median :23.60  
+ Mean   :23.52  
+ 3rd Qu.:24.50  
+ Max.   :27.90  

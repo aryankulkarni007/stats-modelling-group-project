@@ -1,0 +1,4 @@
+           shapiro_p_linear_all    shapiro_p_linear_goalkeepers 
+                          0.512                           0.006 
+    skewness_linear_goalkeepers largest_uncapped_tobit_residual 
+                         -0.820                           2.897 

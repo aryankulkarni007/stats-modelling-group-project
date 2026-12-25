@@ -1,5 +1,6 @@
-                    deviance df      p
-drop position, bmi    3.0438  4 0.5505
-add age x load       13.9730  1 0.0002
-add load x previous   3.5201  1 0.0606
-add team (24 clubs)  21.4562 23 0.5533
+                                      chisq df      p
+drop position and BMI                3.0438  4 0.5505
+add age x load (product)            13.9730  1 0.0002
+hinge: add free load effect          0.0359  1 0.8497
+hinge: add load x previous injuries  2.0258  1 0.1546
+hinge: add club (24 levels)         21.4562 23 0.5533

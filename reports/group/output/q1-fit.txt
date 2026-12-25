@@ -1,4 +1,8 @@
-                   bins_outside                         flagged 
-                          0.000                           9.000 
-max_coef_change_without_flagged                         club_sd 
-                          0.207                           0.000 
+                    cook_guide                        flagged 
+                        0.0131                         9.0000 
+                      max_cook                 load_or_age_30 
+                        0.0389                         2.3679 
+load_or_age_30_without_flagged    previous_or_without_flagged 
+                        3.3390                         1.8450 
+                       club_sd 
+                        0.0000 

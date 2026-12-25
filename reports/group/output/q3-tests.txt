@@ -1,4 +1,5 @@
-                                      F df      p
-drop age, previous injuries, bmi 0.1802  3 0.9098
-load as a factor                 0.4041  3 0.7501
-add position x load              1.6199  3 0.1836
+                                                   chisq df      p
+drop age, age^2, previous injuries, BMI, injured  3.1037  5 0.6840
+load as a five-level factor                       1.1688  3 0.7605
+add position x load                               4.6255  3 0.2014
+add club (24 levels)                             35.6582 23 0.0447
