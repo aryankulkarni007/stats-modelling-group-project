@@ -1,4 +1,0 @@
-      result
-venue  Loss Draw Win
-  Away   10    6   7
-  Home    3    5  15
