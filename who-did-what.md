@@ -54,4 +54,4 @@ Same procedure as last week. We also set deadlines to provide flexibility.
 Week 11-12:
 
 Aryan and Tiana planned the group report and our own individual projects. 
-We drafted some preliminary questions to base the project on ([decision-notes.md](./decision-notes.md))
+We drafted some preliminary questions to base the project on
