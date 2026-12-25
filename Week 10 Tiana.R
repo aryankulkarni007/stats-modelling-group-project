@@ -1,4 +1,4 @@
- TIANA: WEEK 10 - STATISTICAL MODELLING 2
+# TIANA: WEEK 10 - STATISTICAL MODELLING 2
 
 # Load dataset
 players <- read.csv("league_players.csv")
